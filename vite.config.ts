@@ -49,6 +49,44 @@ function copyStaticAssets(): Plugin {
   };
 }
 
+const localProxy = {
+  '/aquaforceforautocare': {
+    target: 'http://localhost:3005',
+    changeOrigin: true,
+    ws: true,
+  },
+  '/account': {
+    target: 'http://localhost:3005',
+    changeOrigin: true,
+    rewrite: (p: string) => '/aquaforceforautocare/account' + p.slice('/account'.length),
+  },
+  '/profile': {
+    target: 'http://localhost:3005',
+    changeOrigin: true,
+    rewrite: (p: string) => '/aquaforceforautocare/account' + p.slice('/profile'.length),
+  },
+  '/orders': {
+    target: 'http://localhost:3005',
+    changeOrigin: true,
+    rewrite: (p: string) => '/aquaforceforautocare/account' + p.slice('/orders'.length),
+  },
+  '/track': {
+    target: 'http://localhost:3005',
+    changeOrigin: true,
+    rewrite: (p: string) => '/aquaforceforautocare/account' + p.slice('/track'.length),
+  },
+  '/aquaforceforgigworkers': {
+    target: 'http://localhost:3006',
+    changeOrigin: true,
+    ws: true,
+  },
+  '/aquaforceforservicepartner': {
+    target: 'http://localhost:3006',
+    changeOrigin: true,
+    rewrite: (p: string) => p.replace(/^\/aquaforceforservicepartner/, '/aquaforceforgigworkers'),
+  },
+};
+
 export default defineConfig({
   plugins: [react(), copyStaticAssets()],
   resolve: {
@@ -60,6 +98,12 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    host: true
-  }
+    host: true,
+    proxy: localProxy,
+  },
+  preview: {
+    port: 4173,
+    host: true,
+    proxy: localProxy,
+  },
 });

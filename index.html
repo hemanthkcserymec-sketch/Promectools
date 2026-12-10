@@ -99,7 +99,7 @@ backface-visibility: hidden;
   <!-- Local & Production Stylesheets -->
   <link rel="stylesheet" href="webflow-core.css">
   <link rel="stylesheet" href="slater-custom.css">
-  <link rel="stylesheet" href="custom-enhancements.css?v=20261126">
+  <link rel="stylesheet" href="custom-enhancements.css?v=20261208h">
 
 <!-- Production Scripts -->
 <script defer src="https://cdn.prod.website-files.com/69c0f1e667a0fb75bfd742b5%2F66ba5a08efe71070f98dd10a%2F6a96c21986acf09fda71f4a1%2Fm7g644f2-1.1.1.js" type="text/javascript"></script><script defer src="https://cdn.prod.website-files.com/69c0f1e667a0fb75bfd742b5%2F689e5ba67671442434f3ca35%2F69df800f23592c54a56151c8%2Fhome_hero_css-1.0.0.js" type="text/javascript"></script>  <!-- Inline critical styling for Promec Luxury Preloader to guarantee zero FOUC -->
@@ -209,7 +209,7 @@ backface-visibility: hidden;
             </button>
             <div class="promec-nav-dropdown-menu" role="menu">
               <!-- Item 1: Autocare -->
-              <a href="https://promectools.in/aquaforceforautocare" class="promec-dropdown-item" role="menuitem">
+              <a href="/aquaforceforautocare" class="promec-dropdown-item" role="menuitem">
                 <div class="promec-dropdown-item__icon-wrap">
                   <svg class="promec-dropdown-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path>
@@ -225,7 +225,7 @@ backface-visibility: hidden;
               </a>
 
               <!-- Item 2: Service Partners -->
-              <a href="https://promectools.in/aquaforceforgigworkers" class="promec-dropdown-item" role="menuitem">
+              <a href="/aquaforceforservicepartner" class="promec-dropdown-item" role="menuitem">
                 <div class="promec-dropdown-item__icon-wrap">
                   <svg class="promec-dropdown-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="18.5" cy="17.5" r="3.5"></circle>
@@ -276,17 +276,27 @@ backface-visibility: hidden;
           </div>
         </nav>
 
-        <!-- Right: Actions (ENQUIRE NOW Button + Mobile Toggle) -->
+        <!-- Right: Actions (My Account + BULK INQUIRY Button + Mobile Toggle) -->
         <div class="nav__right-group promec-nav-actions">
+          <a
+            href="/account"
+            class="promec-nav-account-btn"
+            id="promecNavAccountBtn"
+            title="My Account"
+            aria-label="My Account"
+          >
+            <img src="assets/user-3d-avatar.png" alt="My Account" class="promec-nav-account-avatar" />
+          </a>
+
           <a 
             href="https://www.promectools.in/inquiryform" 
             target="_blank" 
             rel="noopener noreferrer" 
             class="promec-nav-cta-btn"
             style="height: 36px;"
-            aria-label="Enquire Now"
+            aria-label="Bulk Inquiry"
           >
-            <span>ENQUIRE NOW</span>
+            <span>BULK INQUIRY</span>
           </a>
 
           <!-- Mobile Hamburger Toggle Button -->
@@ -332,12 +342,12 @@ backface-visibility: hidden;
             <div class="hamburger-category-section" style="padding: 16px 0 8px; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 10px;">
               <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.45); font-weight: 600; display: block; margin-bottom: 10px;">Categories</span>
               <div data-menu="item" class="nav__li">
-                <a href="https://promectools.in/aquaforceforautocare" class="hamburger-nav__a w-inline-block">
+                <a href="/aquaforceforautocare" class="hamburger-nav__a w-inline-block">
                   <p class="nav-link__p" style="font-size: 15px;">Autocare</p>
                 </a>
               </div>
               <div data-menu="item" class="nav__li">
-                <a href="https://promectools.in/aquaforceforgigworkers" class="hamburger-nav__a w-inline-block">
+                <a href="/aquaforceforservicepartner" class="hamburger-nav__a w-inline-block">
                   <p class="nav-link__p" style="font-size: 15px;">Service Partners</p>
                 </a>
               </div>
@@ -353,15 +363,29 @@ backface-visibility: hidden;
               </div>
             </div>
           </ul>
-          <div class="nav__mobile-cta-wrap" style="padding-top: 24px;">
+          <div class="nav__mobile-cta-wrap" style="padding-top: 24px; display: flex; flex-direction: column; gap: 12px;">
+            <a
+              href="/account"
+              class="promec-mobile-account-link"
+              id="promecMobileAccountLink"
+              aria-label="My Account &amp; Orders"
+            >
+              <span class="promec-mobile-account-link__left">
+                <img src="assets/user-3d-avatar.png" alt="My Account" class="promec-mobile-account-link__avatar" />
+                <span id="promecMobileAccountLabel">My Account &amp; Orders</span>
+              </span>
+              <span aria-hidden="true" style="color: rgba(255,255,255,0.45); font-size: 16px;">&#8594;</span>
+            </a>
+
             <a 
               href="https://www.promectools.in/inquiryform" 
               target="_blank" 
               rel="noopener noreferrer" 
               class="promec-nav-cta-btn" 
               style="width: 100%; height: 36px; justify-content: center;"
+              aria-label="Bulk Inquiry"
             >
-              <span>ENQUIRE NOW</span>
+              <span>BULK INQUIRY</span>
             </a>
           </div>
         </div>
@@ -388,24 +412,27 @@ backface-visibility: hidden;
           A cordless, high-performance cleaning system with integrated water tank and wet/dry vacuum. Built for every space, every day
         </p>
         <div class="promec-hero__actions">
-          <a href="https://www.promectools.in/inquiryform" target="_blank" rel="noopener noreferrer" class="promec-hero__btn-primary" aria-label="Enquire Now">
-            <span>Enquire Now</span>
+          <a href="#applications" class="promec-hero__btn-primary" aria-label="Buy Now">
+            <span>BUY NOW</span>
           </a>
-          <button type="button" class="promec-hero__btn-secondary" data-bunny-lightbox-src="assets/asmr_promec_laptop.mp4" data-bunny-lightbox-control="open">
-            <span>Watch Video</span>
-            <span class="promec-hero__play-icon">
-              <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 4 20 12 6 20 6 4"></polygon>
-              </svg>
-            </span>
-          </button>
+          <a href="https://www.promectools.in/inquiryform" target="_blank" rel="noopener noreferrer" class="promec-hero__btn-secondary" aria-label="Bulk Inquiry">
+            <span>BULK INQUIRY</span>
+          </a>
         </div>
+        <button type="button" class="promec-hero__watch-link" data-bunny-lightbox-src="assets/asmr_promec_laptop.mp4" data-bunny-lightbox-control="open" aria-label="Watch Video">
+          <span class="promec-hero__play-icon">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+          </span>
+          <span class="promec-hero__watch-link-text">Watch Video</span>
+        </button>
       </div>
 
       <!-- Visual Product Showcase for Mobile Viewports -->
       <div class="promec-hero__visual-col">
         <div class="promec-hero__image-wrap">
-          <img src="assets/pressure-washer%20landing%20page%20mobile%20banner.webp" alt="Promec AquaForce 1400 Cordless Cleaning System" class="promec-hero__main-image" loading="eager" />
+          <img src="assets/Mobile%20size%20portrait%20banner%201.webp" alt="Promec AquaForce 1400 Cordless Cleaning System" class="promec-hero__main-image" loading="eager" />
         </div>
       </div>
     </div>
@@ -481,10 +508,6 @@ backface-visibility: hidden;
         <p class="promec-possibilities__desc">
           From vehicles to homes, offices to industrial spaces — AquaForce 1400 is designed to deliver powerful cleaning, anywhere you need it.
         </p>
-        <a href="https://www.promectools.in/inquiryform" target="_blank" rel="noopener noreferrer" class="promec-possibilities__explore-btn" aria-label="Shop Now">
-          Shop Now
-          
-        </a>
       </div>
     </div>
 
@@ -492,9 +515,9 @@ backface-visibility: hidden;
     <div class="promec-possibilities__grid">
       
       <!-- Card 1: Autocare -->
-      <a href="https://promectools.in/aquaforceforautocare" id="category-autocare" class="promec-possibilities__card" aria-label="Autocare">
+      <a href="/aquaforceforautocare" id="category-autocare" class="promec-possibilities__card" aria-label="Autocare">
         <div class="promec-possibilities__card-img-wrap">
-          <img src="assets/categories/Icon type Images 1 upd.jpg.jpeg" alt="Autocare" class="promec-possibilities__card-img" loading="lazy" />
+          <img src="assets/categories/1.webp" alt="Autocare" class="promec-possibilities__card-img" loading="lazy" />
         </div>
         <div class="promec-possibilities__card-footer">
           <span class="promec-possibilities__card-label">AUTOCARE</span>
@@ -507,13 +530,13 @@ backface-visibility: hidden;
         </div>
       </a>
 
-      <!-- Card 2: Gig Workers -->
-      <a href="https://promectools.in/aquaforceforgigworkers" id="category-solarcare" class="promec-possibilities__card" aria-label="Gig Workers">
+      <!-- Card 2: Service Partners -->
+      <a href="/aquaforceforservicepartner" id="category-solarcare" class="promec-possibilities__card" aria-label="Service Partners">
         <div class="promec-possibilities__card-img-wrap">
-          <img src="assets/categories/Icon type Images 2 upd.jpg.jpeg" alt="Gig Workers" class="promec-possibilities__card-img" loading="lazy" />
+          <img src="assets/categories/2.webp" alt="Service Partners" class="promec-possibilities__card-img" loading="lazy" />
         </div>
         <div class="promec-possibilities__card-footer">
-          <span class="promec-possibilities__card-label">GIG WORKERS</span>
+          <span class="promec-possibilities__card-label">SERVICE PARTNERS</span>
           <div class="promec-possibilities__card-arrow" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -523,13 +546,13 @@ backface-visibility: hidden;
         </div>
       </a>
 
-      <!-- Card 3: Home Cleaning -->
-      <a href="https://www.promectools.in/inquiryform" id="category-homecare" target="_blank" rel="noopener noreferrer" class="promec-possibilities__card" aria-label="Home Cleaning">
+      <!-- Card 3: Home Care -->
+      <a href="https://www.promectools.in/inquiryform" id="category-homecare" target="_blank" rel="noopener noreferrer" class="promec-possibilities__card" aria-label="Home Care">
         <div class="promec-possibilities__card-img-wrap">
-          <img src="assets/categories/Icon type Images 3 upd.jpg.jpeg" alt="Home Cleaning" class="promec-possibilities__card-img" loading="lazy" />
+          <img src="assets/categories/3.webp" alt="Home Care" class="promec-possibilities__card-img" loading="lazy" />
         </div>
         <div class="promec-possibilities__card-footer">
-          <span class="promec-possibilities__card-label">HOME CLEANING</span>
+          <span class="promec-possibilities__card-label">HOME CARE</span>
           <div class="promec-possibilities__card-arrow" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -539,13 +562,13 @@ backface-visibility: hidden;
         </div>
       </a>
 
-      <!-- Card 4: Corporate Cleaning -->
-      <a href="https://www.promectools.in/inquiryform" id="category-commercial" target="_blank" rel="noopener noreferrer" class="promec-possibilities__card" aria-label="Corporate Cleaning">
+      <!-- Card 4: Corporate Care -->
+      <a href="https://www.promectools.in/inquiryform" id="category-commercial" target="_blank" rel="noopener noreferrer" class="promec-possibilities__card" aria-label="Corporate Care">
         <div class="promec-possibilities__card-img-wrap">
-          <img src="assets/categories/icon images 4 upd.jpg.jpeg" alt="Corporate Cleaning" class="promec-possibilities__card-img" loading="lazy" />
+          <img src="assets/categories/4.webp" alt="Corporate Care" class="promec-possibilities__card-img" loading="lazy" />
         </div>
         <div class="promec-possibilities__card-footer">
-          <span class="promec-possibilities__card-label">CORPORATE CLEANING</span>
+          <span class="promec-possibilities__card-label">CORPORATE CARE</span>
           <div class="promec-possibilities__card-arrow" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -586,7 +609,7 @@ backface-visibility: hidden;
       <div class="promec-rotation-content">
         
         <!-- Large Bold Headline -->
-        <h2 class="promec-rotation-headline" style="font-size: 48px;">
+        <h2 class="promec-rotation-headline" style="font-size: 42px;">
           <span class="promec-hero__line-light">POWER THAT IS</span>
           <span class="promec-hero__line-bold">OUT OF THIS WORLD</span>
         </h2>
@@ -685,19 +708,7 @@ backface-visibility: hidden;
           <!-- Item 0: Cleaning in Just 2 Buckets -->
           <button class="promec-kf-item is-active" role="tab" aria-selected="true" data-kf-index="0" aria-label="Cleaning in Just 2 Buckets">
             <div class="promec-kf-item__icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="28" viewBox="0 0 20 28" fill="none" aria-hidden="true">
-                <g clip-path="url(#clip0_1428_180)">
-                  <path d="M3.64941 16.8445C4.26051 16.8151 5.0674 16.8369 5.69277 16.8369H9.51522H15.0524C16.1126 16.8369 17.1979 16.8239 18.255 16.8451C18.1759 17.493 18.1194 18.2131 18.0541 18.8676L17.6392 23.0104L17.4906 24.5152C17.4034 25.3925 17.3787 25.8866 16.8726 26.6493C16.8464 26.6879 16.8189 26.7253 16.79 26.7618C15.8083 28.0143 14.7062 27.9983 13.2687 27.9966L11.2137 27.996L8.80799 27.9968C8.24778 27.997 7.55644 28.0233 7.01837 27.9258C6.51656 27.8354 6.04509 27.6218 5.64621 27.3042C4.587 26.4567 4.51829 25.5835 4.39557 24.3389L4.24831 22.8428L3.64941 16.8445ZM6.0723 24.9005C6.13953 24.8565 6.26996 24.7524 6.26533 24.6656C6.19537 23.3507 6.01706 22.0233 5.89471 20.71C5.86401 20.3807 5.7753 20.2841 5.44671 20.3133C5.35859 20.3692 5.27631 20.4228 5.24842 20.5295C5.20113 20.7105 5.55697 24.0189 5.61383 24.444C5.62685 24.5413 5.63818 24.6808 5.68486 24.7685C5.72468 24.8432 5.81692 24.8824 5.8957 24.896C5.95478 24.9062 6.01279 24.9042 6.0723 24.9005ZM5.48544 19.5007C5.80522 19.3798 5.74534 18.9927 5.70476 18.7138C5.64367 18.2941 5.7239 18.0322 5.24374 18.016C5.17341 18.0536 5.02596 18.1353 5.02149 18.2322C5.00512 18.5881 5.03822 19.0235 5.14774 19.3625C5.18078 19.4648 5.39433 19.5005 5.48544 19.5007Z" fill="white"/>
-                  <path d="M16.2599 4.29576L16.3242 4.29541C16.3332 4.30307 16.3421 4.31075 16.351 4.31843C16.7881 6.4876 17.4814 10.0278 17.8708 12.0707C17.3216 12.058 16.731 12.0682 16.1781 12.0682L12.9709 12.0682L4.00741 12.0719C3.93706 12.0763 3.8384 12.0882 3.80495 12.0063C3.69973 11.7488 3.59656 11.4904 3.49154 11.2327L2.76026 9.45088C2.6499 9.18271 2.48034 8.73202 2.34961 8.48529C2.80944 8.32472 3.35888 8.173 3.83134 8.03088L6.42496 7.2507L13.1371 5.231C14.1674 4.92104 15.2365 4.61716 16.2599 4.29576Z" fill="white"/>
-                  <path d="M16.2109 0.00893219C16.2601 -0.00455956 16.2625 -0.000391131 16.3142 0.00597484C16.3763 0.0677864 17.2285 2.96252 17.3209 3.28262C17.1493 3.36287 16.8566 3.44284 16.6672 3.49929L15.7166 3.78366L12.1359 4.86046L5.37953 6.89178C3.94881 7.32787 2.51562 7.7558 1.08004 8.17559C1.03424 8.19064 1.05192 8.18787 1.00346 8.18347C0.963231 8.11717 0.819052 7.58711 0.786811 7.47722L0.2734 5.76999C0.203637 5.53726 0.0837392 5.07598 0 4.87229C0.52135 4.73162 1.09158 4.54834 1.61295 4.39184L4.71116 3.45904L11.7958 1.33053C13.2612 0.889859 14.7413 0.43229 16.2109 0.00893219Z" fill="white"/>
-                  <path d="M2.44622 12.7139C2.86903 12.7337 3.44443 12.7159 3.87851 12.716L6.75517 12.7161L15.5486 12.7158L17.9901 12.7153C18.4608 12.7153 19.0065 12.7029 19.4718 12.7293C19.4493 13.8701 19.4838 15.0363 19.4649 16.1844C19.0223 16.206 18.4019 16.1867 17.944 16.1867L14.8877 16.1863L6.71999 16.1861C5.31742 16.1861 3.82922 16.1606 2.4322 16.1906C2.4482 15.2503 2.42127 14.3028 2.43253 13.362C2.43495 13.1584 2.4199 12.9134 2.44622 12.7139Z" fill="white"/>
-                </g>
-                <defs>
-                  <clipPath id="clip0_1428_180">
-                    <rect width="19.4722" height="28" fill="white"/>
-                  </clipPath>
-                </defs>
-              </svg>
+              <img src="assets/icons/1.svg" width="34" height="34" alt="" class="promec-kf-item__icon-img" aria-hidden="true" />
             </div>
             <div class="promec-kf-item__text">
               <h3 class="promec-kf-item__title">CLEANING IN JUST 2 BUCKETS</h3>
@@ -708,20 +719,7 @@ backface-visibility: hidden;
           <!-- Item 1: 90-Minute Fast Charging -->
           <button class="promec-kf-item" role="tab" aria-selected="false" data-kf-index="1" aria-label="90-Minute Fast Charging">
             <div class="promec-kf-item__icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <g clip-path="url(#clip0_1428_173)">
-                  <path d="M15.1038 4.94103C15.1385 4.94045 15.1709 4.94219 15.2054 4.9448C15.4318 4.96182 15.6419 5.06917 15.7885 5.24268C16.0504 5.55613 15.955 6.05963 15.9302 6.44329L15.8492 7.70387L15.6965 10.0937C15.6683 10.5338 15.6464 10.9913 15.607 11.4284C16.4524 11.447 17.3041 11.4208 18.15 11.4311C18.4537 11.4348 18.7516 11.4014 19.0105 11.5931C19.1857 11.7204 19.3021 11.9129 19.3336 12.1271C19.3909 12.5323 19.0457 12.9974 18.8484 13.3438L18.1198 14.6261L15.796 18.7228L14.261 21.4282L13.8041 22.236C13.5665 22.6565 13.4429 23.0039 12.9151 23.0775C12.458 23.0817 12.0682 22.8162 12.0392 22.3265C12.0258 22.1006 12.0498 21.8704 12.0637 21.644L12.1343 20.4979L12.3698 16.6782C11.687 16.673 11.0041 16.6719 10.3212 16.6748C10.1997 16.6748 10.0759 16.6782 9.95462 16.6749C9.59643 16.6651 9.26574 16.7292 8.9587 16.5025C8.78923 16.3791 8.67663 16.1926 8.64629 15.9852C8.62123 15.8139 8.64479 15.6337 8.7238 15.4803C8.85417 15.2271 9.00189 14.9754 9.14242 14.7275L9.88197 13.4196L12.2717 9.18947L13.7851 6.5094L14.2167 5.74437C14.4575 5.31778 14.5666 4.99878 15.1038 4.94103Z" fill="white"/>
-                  <path d="M22.0439 0.0742188C23.0637 0.0882795 23.5962 0.436562 24.385 0.979964L25.2987 1.6126C25.1733 1.82354 24.9861 2.08393 24.8448 2.29056L24.0739 3.41775L21.7641 6.79617C21.7057 6.88671 21.6375 6.98192 21.5761 7.07132L20.5955 6.40135C20.3304 6.21959 20.0481 6.03883 19.8128 5.82112C19.1575 5.22399 18.7729 4.38632 18.747 3.50017C18.7103 2.61632 19.0324 1.75517 19.6399 1.11219C20.2804 0.42505 21.1178 0.106948 22.0439 0.0742188Z" fill="white"/>
-                  <path d="M26.2699 3.10986C26.3676 3.11504 26.7398 3.39293 26.8342 3.46278C27.0265 3.6051 27.3003 3.75144 27.4653 3.91742C27.6183 4.06964 27.7035 4.27713 27.7016 4.49295C27.7014 4.71385 27.6113 4.92517 27.4519 5.07815C27.2586 5.26447 27.0706 5.3119 26.8102 5.30711C26.3318 5.24255 25.7983 4.66434 25.3633 4.45636C25.426 4.32804 25.5994 4.08783 25.687 3.95983L26.2699 3.10986Z" fill="white"/>
-                  <path d="M24.2068 6.13037C24.3122 6.13818 25.2968 6.83458 25.4043 6.94917C25.554 7.10874 25.6342 7.30969 25.6269 7.52995C25.6203 7.75057 25.5251 7.95924 25.3629 8.10887C25.1885 8.26891 24.9903 8.3312 24.7566 8.323C24.4355 8.28433 24.2945 8.14826 24.0365 7.97348C23.7914 7.80739 23.5483 7.62568 23.2979 7.46897C23.3713 7.33745 23.5282 7.11919 23.6164 6.99L24.2068 6.13037Z" fill="white"/>
-                  <path d="M13.2374 0H14.7495C14.9207 0.0527762 15.3385 0.0545904 15.537 0.083417C16.3017 0.19444 17.2294 0.342934 17.9524 0.608195C17.6881 0.954857 17.3599 1.69036 17.2636 2.11609C17.0524 2.02547 16.3238 1.87604 16.0877 1.83317C13.8704 1.44257 11.5878 1.68279 9.50031 2.52644C6.40422 3.76251 3.92057 6.16982 2.58848 9.22582C1.33348 12.2298 1.31592 15.6079 2.53962 18.6248C3.76946 21.6558 6.14562 24.0793 9.15191 25.3686C12.0859 26.6201 15.5576 26.7069 18.524 25.5101C21.6181 24.2374 24.0841 21.7938 25.3851 18.7116C26.0479 17.1537 26.3784 15.4745 26.3553 13.7815C26.3396 13.0827 26.2633 12.3866 26.1272 11.701C26.0482 11.3036 25.8196 10.7216 25.963 10.347C26.2337 9.63949 27.2671 9.68172 27.4981 10.3977C27.5588 10.5792 27.6 10.761 27.6432 10.9469C27.764 11.4594 27.8538 11.9787 27.9121 12.502C27.9295 12.6535 27.9691 13.2037 28 13.2952V14.7211C27.9322 14.98 27.926 15.4313 27.891 15.7143C27.8171 16.2817 27.7084 16.844 27.5658 17.3981C26.6338 20.9601 24.3708 24.0287 21.2432 25.9715C19.7996 26.8685 18.2001 27.4859 16.5282 27.7915C16.2896 27.8347 16.0858 27.8688 15.8509 27.8964C15.6779 27.9167 15.041 27.9546 14.9119 28H12.983C12.8687 27.9616 12.5032 27.9372 12.3686 27.9241C12.1003 27.8979 11.8786 27.8713 11.6115 27.8231C10.2505 27.5882 8.93367 27.1452 7.70734 26.5099C4.27197 24.7356 1.6923 21.6569 0.546664 17.964C0.368916 17.3715 0.232992 16.7672 0.139895 16.1556C0.11347 15.9761 0.0915794 15.7961 0.074245 15.6156C0.061076 15.4748 0.0464743 15.1717 0 15.0467V13.0729C0.0416824 12.9741 0.0790148 12.3894 0.0954089 12.2448C0.122326 12.0155 0.156047 11.7871 0.196525 11.5598C0.45478 10.0641 0.965046 8.62314 1.70558 7.29821C3.57615 3.95685 6.70712 1.50392 10.399 0.487359C11.024 0.317115 11.6597 0.189215 12.3019 0.104527C12.5367 0.0726117 13.0456 0.0612183 13.2374 0Z" fill="white"/>
-                </g>
-                <defs>
-                  <clipPath id="clip0_1428_173">
-                    <rect width="28" height="28" fill="white"/>
-                  </clipPath>
-                </defs>
-              </svg>
+              <img src="assets/icons/5.svg" width="34" height="34" alt="" class="promec-kf-item__icon-img" aria-hidden="true" />
             </div>
             <div class="promec-kf-item__text">
               <h3 class="promec-kf-item__title">90-MINUTE FAST CHARGING</h3>
@@ -732,9 +730,7 @@ backface-visibility: hidden;
           <!-- Item 2: 100% Cordless & Portable -->
           <button class="promec-kf-item" role="tab" aria-selected="false" data-kf-index="2" aria-label="100% Cordless and Portable">
             <div class="promec-kf-item__icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <path d="M5.33366 8H24.0003C24.7076 8 25.3858 8.28095 25.8859 8.78105C26.386 9.28115 26.667 9.95942 26.667 10.6667V21.3333C26.667 22.0406 26.386 22.7189 25.8859 23.219C25.3858 23.719 24.7076 24 24.0003 24H5.33366C4.62641 24 3.94814 23.719 3.44804 23.219C2.94794 22.7189 2.66699 22.0406 2.66699 21.3333V10.6667C2.66699 9.95942 2.94794 9.28115 3.44804 8.78105C3.94814 8.28095 4.62641 8 5.33366 8ZM28.0003 12H30.667V20H28.0003V12ZM16.0003 10.6667L9.33366 17.3333H14.667L13.3337 22.6667L21.3337 14.6667H16.0003V10.6667Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
-              </svg>
+              <img src="assets/icons/2.svg" width="34" height="34" alt="" class="promec-kf-item__icon-img" aria-hidden="true" />
             </div>
             <div class="promec-kf-item__text">
               <h3 class="promec-kf-item__title">100% CORDLESS &amp; PORTABLE</h3>
@@ -745,9 +741,7 @@ backface-visibility: hidden;
           <!-- Item 3: Save Water & Reduce Bills -->
           <button class="promec-kf-item" role="tab" aria-selected="false" data-kf-index="3" aria-label="Save Water and Reduce Bills">
             <div class="promec-kf-item__icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <path d="M14.0003 2.3335C10.5003 7.00016 4.66699 11.6668 4.66699 17.5002C4.66699 19.9755 5.65032 22.3495 7.40066 24.0998C9.151 25.8502 11.525 26.8335 14.0003 26.8335C16.4757 26.8335 18.8496 25.8502 20.6 24.0998C22.3503 22.3495 23.3337 19.9755 23.3337 17.5002C23.3337 11.6668 17.5003 7.00016 14.0003 2.3335ZM8.16699 16.3335C8.16699 19.8335 9.91699 22.1668 12.8337 22.1668V19.8335C11.0837 19.8335 10.5003 18.6668 10.5003 16.3335H8.16699Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
-              </svg>
+              <img src="assets/icons/3.svg" width="34" height="34" alt="" class="promec-kf-item__icon-img" aria-hidden="true" />
             </div>
             <div class="promec-kf-item__text">
               <h3 class="promec-kf-item__title">SAVE WATER &amp; REDUCE BILLS</h3>
@@ -758,18 +752,7 @@ backface-visibility: hidden;
           <!-- Item 4: One Machine, Multiple Jobs -->
           <button class="promec-kf-item" role="tab" aria-selected="false" data-kf-index="4" aria-label="One Machine, Multiple Jobs">
             <div class="promec-kf-item__icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="24" viewBox="0 0 30 24" fill="none" aria-hidden="true">
-                <g clip-path="url(#clip0_1428_91)">
-                  <path d="M14.8302 0.00297849C16.7466 -0.0560818 18.7576 0.774642 20.5152 1.47629L23.1883 2.54478L26.0985 3.70938C26.9704 4.05856 27.8489 4.4088 28.6926 4.82192C29.0354 4.98967 29.3828 5.18726 29.673 5.43702C29.8268 5.56753 29.9848 5.8001 29.9778 6.00873C29.9587 6.56678 29.1389 6.97685 28.7095 7.18997C27.8584 7.61247 26.963 7.96715 26.0846 8.3191L23.2236 9.46428L20.3199 10.6243C18.6833 11.2728 16.9554 11.9868 15.1739 12.0086C14.2492 12.0156 13.5817 11.9457 12.681 11.6936C11.6261 11.3982 10.6188 11.0037 9.60175 10.6L6.50724 9.36154L3.88034 8.31064C3.47405 8.14785 2.99888 7.97301 2.60572 7.79228C1.30852 7.19594 -1.58025 6.25573 1.10574 4.91076C1.99549 4.46524 2.88799 4.10568 3.81354 3.73547L6.60489 2.62054L9.64204 1.40461C11.3115 0.744427 13.0125 0.0513995 14.8302 0.00297849Z" fill="#FEFEFE"/>
-                  <path d="M26.3363 15.813C26.4374 15.8444 26.5361 15.8827 26.6346 15.9213C27.3561 16.2054 29.6334 17.0674 29.9208 17.7716C29.981 17.9191 29.9789 18.0757 29.9162 18.2223C29.5955 18.9714 27.1223 19.8712 26.3094 20.2025C23.9644 21.1289 21.6278 22.094 19.2773 23.0026C17.8335 23.5607 16.3232 24.05 14.7595 23.9958C12.948 23.9327 11.1082 23.172 9.43897 22.5068L6.53736 21.3452C4.98173 20.7223 3.32632 20.0708 1.79858 19.4138C-1.513 17.9897 0.411137 17.1661 2.55669 16.2463C2.86876 16.1123 3.24919 15.9457 3.58331 15.8346C3.64307 15.8183 3.69688 15.8327 3.75335 15.8549C5.70184 16.6202 7.63816 17.4205 9.58753 18.1837C10.5321 18.5534 11.5553 18.9374 12.538 19.1791C13.6475 19.463 14.7978 19.5522 15.9377 19.443C17.9302 19.2363 19.7649 18.4186 21.613 17.6975C23.1866 17.0836 24.7604 16.4148 26.3363 15.813Z" fill="#FEFEFE"/>
-                  <path d="M3.57403 9.84217C3.65632 9.82806 3.76533 9.86015 3.84249 9.89116C5.93401 10.7292 8.02197 11.5818 10.1226 12.397C10.9927 12.7346 11.9369 13.0569 12.8462 13.2581C13.9139 13.4999 15.0149 13.5587 16.1024 13.4319C17.7896 13.2444 19.6686 12.4818 21.2501 11.8499L24.3979 10.5909L25.6052 10.1072C25.8173 10.0223 26.1086 9.89635 26.3196 9.83494L26.3452 9.82764C26.3793 9.83631 26.4125 9.84567 26.4458 9.85711C26.7626 9.96607 27.073 10.1077 27.3819 10.2372C27.9933 10.4933 29.6267 11.1345 29.909 11.7475C29.9794 11.9001 29.9824 12.0674 29.9185 12.2228C29.6109 12.9714 27.1202 13.8796 26.3105 14.2095C25.7209 14.4344 25.1101 14.6893 24.5223 14.9244L20.9657 16.3468C19.8219 16.8038 18.7332 17.2522 17.5531 17.6051C15.1749 18.3167 13.4417 18.0115 11.1684 17.1802C10.3233 16.8651 9.48291 16.5375 8.64744 16.1976L3.80399 14.2606C3.01551 13.9447 0.355214 12.9695 0.0589641 12.2295C-0.00366015 12.0774 0.000237401 11.9062 0.0697087 11.7572C0.39533 11.0454 2.78824 10.1386 3.57403 9.84217Z" fill="#FEFEFE"/>
-                </g>
-                <defs>
-                  <clipPath id="clip0_1428_91">
-                    <rect width="29.978" height="24" fill="white"/>
-                  </clipPath>
-                </defs>
-              </svg>
+              <img src="assets/icons/4.svg" width="34" height="34" alt="" class="promec-kf-item__icon-img" aria-hidden="true" />
             </div>
             <div class="promec-kf-item__text">
               <h3 class="promec-kf-item__title">ONE MACHINE, MULTIPLE JOBS</h3>
@@ -852,7 +835,7 @@ backface-visibility: hidden;
     <div class="aqua-engineering__grid">
       <!-- Left Column: Bold Headline -->
       <div class="aqua-engineering__left">
-        <h2 class="aqua-engineering__heading" data-word-reveal style="font-size: 48px;">
+        <h2 class="aqua-engineering__heading" data-word-reveal>
           Built by engineers<br />Driven by performance
         </h2>
       </div>
@@ -861,12 +844,12 @@ backface-visibility: hidden;
       <div class="aqua-engineering__right">
         <div class="aqua-engineering__text-col">
           <p>
-            This didn't start with a market opportunity or a category trend. It began with engineers passionate about high-pressure technology who spent years building, testing, and perfecting commercial equipment. Extreme durability and precision pressure delivery have always been at the heart of our design philosophy.
+            This didn't start with a market opportunity or a category trend. It began with engineers passionate about high-pressure technology who spent years building, testing, and perfecting commercial equipment. <span class="aqua-engineering__lead-highlight"><span class="aqua-highlight-pin aqua-highlight-pin--start" aria-hidden="true"></span>Extreme durability and precision pressure delivery<span class="aqua-highlight-pin aqua-highlight-pin--end" aria-hidden="true"></span></span> have always been at the heart of our design philosophy.
           </p>
         </div>
         <div class="aqua-engineering__text-col">
           <p>
-            How we think, design, and solve problems centers around the user on the job. The goal was never to build just another pressure washer—the goal was to build a comprehensive, heavy-duty cleaning platform that delivers supreme pressure consistency, job after job.
+            How we think, design, and solve problems centers around the user on the job. The goal was never to build just another pressure washer—the goal was to build a comprehensive, heavy-duty cleaning platform that delivers <span class="aqua-engineering__lead-highlight"><span class="aqua-highlight-pin aqua-highlight-pin--start" aria-hidden="true"></span>supreme pressure consistency, job after job.<span class="aqua-highlight-pin aqua-highlight-pin--end" aria-hidden="true"></span></span>
           </p>
         </div>
       </div>
@@ -924,7 +907,7 @@ backface-visibility: hidden;
 <section id="our-works" class="promec-reels-section" aria-label="Our Videos - Recent Detailing Projects">
   <div class="promec-reels__container">
     <div class="promec-reels__header">
-      <h2 class="promec-reels__title" style="font-size: 48px;">Our videos</h2>
+      <h2 class="promec-reels__title" style="font-size: 42px;">Our videos</h2>
       <p class="promec-reels__subtitle">Take a look at some of our recent detailing and cleaning projects and see the Promec difference</p>
     </div>
 
@@ -1157,91 +1140,91 @@ backface-visibility: hidden;
 <section id="portfolio-scatter" class="promec-scatter-section" aria-label="Portfolio Overview" style="background-color: #F5F3EF;">
   <div class="promec-scatter__inner">
 
-    <!-- Floating Image Tiles Scattered Across the Section -->
+    <!-- Floating Image Tiles Scattered Across the Section (11-Tile Orbital Arrangement) -->
     <div class="promec-scatter__tiles-stage" aria-hidden="true">
       
-      <!-- Tile 1: Top Left - Patio & Outdoor Living -->
-      <div class="promec-scatter__tile promec-scatter__tile--1" data-scatter-speed="1.2">
+      <!-- Tile 1: Top Left - Home Cleaning Outdoor -->
+      <div class="promec-scatter__tile promec-scatter__tile--1" data-scatter-speed="0.95">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/showcase/Home%20Cleaning%20Outdoor.webp" alt="Home and Outdoor Care" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Home%20Cleaning%20Outdoor.webp" alt="Home and Outdoor Care" class="promec-scatter__img" loading="lazy" />
         </div>
       </div>
 
-      <!-- Tile 2: Top Center-Left - Solar & Gig Worker Backpack -->
-      <div class="promec-scatter__tile promec-scatter__tile--2" data-scatter-speed="0.85">
+      <!-- Tile 2: Top Center-Left - Industrial & Solar Cleaning -->
+      <div class="promec-scatter__tile promec-scatter__tile--2" data-scatter-speed="1.05">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/categories/cat_service_partner.webp" alt="Service Partner and Solar" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Industrial%20Cleaning.webp" alt="Industrial and Solar Cleaning" class="promec-scatter__img" loading="lazy" />
         </div>
       </div>
 
-      <!-- Tile 3: Top Center - Corporate Interior Care -->
-      <div class="promec-scatter__tile promec-scatter__tile--3" data-scatter-speed="1.45">
+      <!-- Tile 3: Top Center - Office Cleaning -->
+      <div class="promec-scatter__tile promec-scatter__tile--3" data-scatter-speed="0.9">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/showcase/Office%20Cleaning.webp" alt="Commercial Office Care" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Office%20Cleaning.webp" alt="Commercial Office Care" class="promec-scatter__img" loading="lazy" />
         </div>
       </div>
 
-      <!-- Tile 4: Top Center-Right - Car Foam Wash -->
-      <div class="promec-scatter__tile promec-scatter__tile--4" data-scatter-speed="1.05">
+      <!-- Tile 4: Top Center-Right - Black SUV Spray -->
+      <div class="promec-scatter__tile promec-scatter__tile--4" data-scatter-speed="1.1">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/categories/cat_autocare.webp" alt="Autocare Detailing" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/new%20image%202.webp" alt="AquaForce High-Pressure Car Spray" class="promec-scatter__img" loading="lazy" />
         </div>
       </div>
 
-      <!-- Tile 5: Top Right - Professional Vehicle Detailing -->
-      <div class="promec-scatter__tile promec-scatter__tile--5" data-scatter-speed="1.65">
+      <!-- Tile 5: Top Right - Garage Car Wash -->
+      <div class="promec-scatter__tile promec-scatter__tile--5" data-scatter-speed="0.95">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/showcase/Car%20Wash.webp" alt="Car Wash Scene" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Car%20Wash.webp" alt="Garage Car Wash Scene" class="promec-scatter__img" loading="lazy" />
         </div>
       </div>
 
-      <!-- Tile 6: Mid Left - Motorcycle High-Pressure Wash -->
-      <div class="promec-scatter__tile promec-scatter__tile--6" data-scatter-speed="0.75">
+      <!-- Tile 6: Mid Left - Bike Cleaning -->
+      <div class="promec-scatter__tile promec-scatter__tile--6" data-scatter-speed="1.0">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/showcase/Bike%20Cleaning.webp" alt="Bike Cleaning" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Bike%20Cleaning.webp" alt="Bike Cleaning" class="promec-scatter__img" loading="lazy" />
         </div>
       </div>
 
-      <!-- Tile 7: Mid Center (Upper) - Solar Panel Service Worker -->
-      <div class="promec-scatter__tile promec-scatter__tile--7" data-scatter-speed="1.8">
+      <!-- Tile 7: Mid Right - Automotive Detailing Wash -->
+      <div class="promec-scatter__tile promec-scatter__tile--7" data-scatter-speed="1.0">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/promec_gigworker.webp" alt="Service Technician" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Car%20wash%201.webp" alt="Automotive Detailing Wash" class="promec-scatter__img" loading="lazy" />
         </div>
       </div>
 
-      <!-- Tile 8: Mid Right - Architectural Corporate Facility -->
-      <div class="promec-scatter__tile promec-scatter__tile--8" data-scatter-speed="1.15">
+      <!-- Tile 8: Bottom Left - Outdoor Cleaning -->
+      <div class="promec-scatter__tile promec-scatter__tile--8" data-scatter-speed="1.08">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/categories/cat_office_commercial.webp" alt="Facility Care" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Outdoor%20cleaning.webp" alt="Outdoor Pressure Washing" class="promec-scatter__img" loading="lazy" />
         </div>
       </div>
 
-      <!-- Tile 9: Far Right - Industrial Floor Cleaning -->
-      <div class="promec-scatter__tile promec-scatter__tile--9" data-scatter-speed="1.55">
+      <!-- Tile 9: Bottom Center-Left - Home Wash -->
+      <div class="promec-scatter__tile promec-scatter__tile--9" data-scatter-speed="0.92">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/showcase/Industrial%20Cleaning.webp" alt="Industrial Cleaning" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Home%20wash.webp" alt="Home Patio Wash Cleaning" class="promec-scatter__img" loading="lazy" />
         </div>
       </div>
 
-      <!-- Tile 10: Bottom Left - Outdoor Patio Garden Sofa -->
-      <div class="promec-scatter__tile promec-scatter__tile--10" data-scatter-speed="0.95">
+      <!-- Tile 10: Bottom Center-Right - Portable Pressure-Washing Kit -->
+      <div class="promec-scatter__tile promec-scatter__tile--10" data-scatter-speed="1.06">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/categories/cat_homecare.webp" alt="Homecare Patio" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/Tropical%20Driveway%20Pressure-Washing%20Kit.webp" alt="Portable Pressure-Washing Kit" class="promec-scatter__img" loading="lazy" />
         </div>
       </div>
 
-      <!-- Tile 11: Bottom Right - Complete Equipment Kit -->
-      <div class="promec-scatter__tile promec-scatter__tile--11" data-scatter-speed="1.35">
+      <!-- Tile 11: Bottom Right - AquaForce Versatile Cleaning -->
+      <div class="promec-scatter__tile promec-scatter__tile--11" data-scatter-speed="0.95">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/Tropical%20Driveway%20Pressure-Washing%20Kit.webp" alt="AquaForce Complete Kit" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/new%20image%203.webp" alt="AquaForce Versatile Cleaning" class="promec-scatter__img" loading="lazy" />
         </div>
       </div>
 
     </div>
 
-    <!-- Editorial Bold Headline (Lower-Middle Position) -->
+    <!-- Editorial Bold Headline (Centered inside the Orbital Frame) -->
     <div class="promec-scatter__headline-wrap">
-      <h2 class="promec-scatter__headline" style="font-size: 68px;">
+      <h2 class="promec-scatter__headline">
         <span class="promec-scatter__line promec-scatter__line--1">Smarter cleaning</span>
         <span class="promec-scatter__line promec-scatter__line--2">for every space</span>
       </h2>
@@ -1256,7 +1239,7 @@ backface-visibility: hidden;
 <section id="customer-videos" class="promec-reels-section promec-customer-videos-section" aria-label="All Customer Reviews, Unboxing & Product Videos">
   <div class="promec-reels__container">
     <div class="promec-reels__header">
-      <h2 class="promec-reels__title" style="font-size: 48px;">Customer Reviews &amp; Unboxings</h2>
+      <h2 class="promec-reels__title" style="font-size: 42px;"><span class="promec-reels__title-line">Customer Reviews</span> <span class="promec-reels__title-line">&amp; Unboxings</span></h2>
       <p class="promec-reels__subtitle">All customer reviews, unboxing, &amp; product using videos in real-world action across India</p>
     </div>
 
@@ -1279,8 +1262,8 @@ backface-visibility: hidden;
       <div class="promec-reels__track-mask" data-cust-mask>
         <div class="promec-reels__track" data-cust-track>
           <!-- SET 1 (Videos 1 - 7) -->
-          <!-- Video 1: AquaForce Power Kit -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_1_full.mp4" data-title="AquaForce Power Kit" title="Watch Customer Video">
+          <!-- Video 1: Home Charging Setup -->
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_1_full.mp4" data-title="Home Charging Setup" title="Watch Customer Video">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" src="assets/customer-videos/cust_1.mp4" poster="assets/customer-videos/cust_1_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
@@ -1288,11 +1271,15 @@ backface-visibility: hidden;
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
               </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Home Charging Setup</p>
+                <p class="promec-reel-card__card-desc">Promec customer demo at Hyderabad</p>
+              </div>
             </div>
           </div>
 
-          <!-- Video 2: Accessories & Storage -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_2_full.mp4" data-title="Accessories & Storage" title="Watch Customer Video">
+          <!-- Video 2: Promec Unboxing at Bengaluru -->
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_2_full.mp4" data-title="Promec Unboxing at Bengaluru" title="Watch Customer Video">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" src="assets/customer-videos/cust_2.mp4" poster="assets/customer-videos/cust_2_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
@@ -1300,11 +1287,15 @@ backface-visibility: hidden;
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
               </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Promec Unboxing at Bengaluru</p>
+                <p class="promec-reel-card__card-desc">AquaForce kit review by customer</p>
+              </div>
             </div>
           </div>
 
-          <!-- Video 3: Multi-Nozzle Spray Lance -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_3_full.mp4" data-title="Multi-Nozzle Spray Lance" title="Watch Customer Video">
+          <!-- Video 3: Multi-Nozzle Quick Setup -->
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_3_full.mp4" data-title="Multi-Nozzle Quick Setup" title="Watch Customer Video">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" src="assets/customer-videos/cust_3.mp4" poster="assets/customer-videos/cust_3_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
@@ -1312,17 +1303,25 @@ backface-visibility: hidden;
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
               </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Multi-Nozzle Quick Setup</p>
+                <p class="promec-reel-card__card-desc">Customer walkthrough in Kerala</p>
+              </div>
             </div>
           </div>
 
-          <!-- Video 4: Full Package Unboxing -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_4_full.mp4" data-title="Full Package Unboxing" title="Watch Customer Video">
+          <!-- Video 4: Promec Full Box Unboxing -->
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_4_full.mp4" data-title="Promec Full Box Unboxing" title="Watch Customer Video">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" src="assets/customer-videos/cust_4.mp4" poster="assets/customer-videos/cust_4_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
                 <div class="promec-reel-card__play-icon">
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
+              </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Promec Full Box Unboxing</p>
+                <p class="promec-reel-card__card-desc">Unpacked in Delhi by customer</p>
               </div>
             </div>
           </div>
@@ -1336,11 +1335,15 @@ backface-visibility: hidden;
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
               </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Two-Wheeler Foam Wash</p>
+                <p class="promec-reel-card__card-desc">Live wash test at Gujarat</p>
+              </div>
             </div>
           </div>
 
-          <!-- Video 6: Compact Spray Jet Test -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_6_full.mp4" data-title="Compact Spray Jet Test" title="Watch Customer Video">
+          <!-- Video 6: Wide Fan-Jet Spray Test -->
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_6_full.mp4" data-title="Wide Fan-Jet Spray Test" title="Watch Customer Video">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" src="assets/customer-videos/cust_6.mp4" poster="assets/customer-videos/cust_6_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
@@ -1348,11 +1351,15 @@ backface-visibility: hidden;
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
               </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Wide Fan-Jet Spray Test</p>
+                <p class="promec-reel-card__card-desc">Outdoor demo in Meghalaya</p>
+              </div>
             </div>
           </div>
 
-          <!-- Video 7: Pressure Rinse Test -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_7_full.mp4" data-title="Pressure Rinse Test" title="Watch Customer Video">
+          <!-- Video 7: High-Pressure Rinse Test -->
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_7_full.mp4" data-title="High-Pressure Rinse Test" title="Watch Customer Video">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" src="assets/customer-videos/cust_7.mp4" poster="assets/customer-videos/cust_7_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
@@ -1360,12 +1367,16 @@ backface-visibility: hidden;
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
               </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">High-Pressure Rinse Test</p>
+                <p class="promec-reel-card__card-desc">Scooter wash test at Gujarat</p>
+              </div>
             </div>
           </div>
 
           <!-- SET 2 (Duplicated for Continuous Marquee) -->
           <!-- Video 1 Clone -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_1_full.mp4" data-title="AquaForce Power Kit" title="Watch Customer Video" aria-hidden="true">
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_1_full.mp4" data-title="Home Charging Setup" title="Watch Customer Video" aria-hidden="true">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" poster="assets/customer-videos/cust_1_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
@@ -1373,11 +1384,15 @@ backface-visibility: hidden;
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
               </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Home Charging Setup</p>
+                <p class="promec-reel-card__card-desc">Promec customer demo at Hyderabad</p>
+              </div>
             </div>
           </div>
 
           <!-- Video 2 Clone -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_2_full.mp4" data-title="Accessories & Storage" title="Watch Customer Video" aria-hidden="true">
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_2_full.mp4" data-title="Promec Unboxing at Bengaluru" title="Watch Customer Video" aria-hidden="true">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" poster="assets/customer-videos/cust_2_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
@@ -1385,11 +1400,15 @@ backface-visibility: hidden;
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
               </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Promec Unboxing at Bengaluru</p>
+                <p class="promec-reel-card__card-desc">AquaForce kit review by customer</p>
+              </div>
             </div>
           </div>
 
           <!-- Video 3 Clone -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_3_full.mp4" data-title="Multi-Nozzle Spray Lance" title="Watch Customer Video" aria-hidden="true">
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_3_full.mp4" data-title="Multi-Nozzle Quick Setup" title="Watch Customer Video" aria-hidden="true">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" poster="assets/customer-videos/cust_3_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
@@ -1397,17 +1416,25 @@ backface-visibility: hidden;
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
               </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Multi-Nozzle Quick Setup</p>
+                <p class="promec-reel-card__card-desc">Customer walkthrough in Kerala</p>
+              </div>
             </div>
           </div>
 
           <!-- Video 4 Clone -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_4_full.mp4" data-title="Full Package Unboxing" title="Watch Customer Video" aria-hidden="true">
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_4_full.mp4" data-title="Promec Full Box Unboxing" title="Watch Customer Video" aria-hidden="true">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" poster="assets/customer-videos/cust_4_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
                 <div class="promec-reel-card__play-icon">
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
+              </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Promec Full Box Unboxing</p>
+                <p class="promec-reel-card__card-desc">Unpacked in Delhi by customer</p>
               </div>
             </div>
           </div>
@@ -1421,11 +1448,15 @@ backface-visibility: hidden;
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
               </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Two-Wheeler Foam Wash</p>
+                <p class="promec-reel-card__card-desc">Live wash test at Gujarat</p>
+              </div>
             </div>
           </div>
 
           <!-- Video 6 Clone -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_6_full.mp4" data-title="Compact Spray Jet Test" title="Watch Customer Video" aria-hidden="true">
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_6_full.mp4" data-title="Wide Fan-Jet Spray Test" title="Watch Customer Video" aria-hidden="true">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" poster="assets/customer-videos/cust_6_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
@@ -1433,17 +1464,25 @@ backface-visibility: hidden;
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
               </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">Wide Fan-Jet Spray Test</p>
+                <p class="promec-reel-card__card-desc">Outdoor demo in Meghalaya</p>
+              </div>
             </div>
           </div>
 
           <!-- Video 7 Clone -->
-          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_7_full.mp4" data-title="Pressure Rinse Test" title="Watch Customer Video" aria-hidden="true">
+          <div class="promec-reel-card promec-reel-card--customer" data-full-video="assets/customer-videos/cust_7_full.mp4" data-title="High-Pressure Rinse Test" title="Watch Customer Video" aria-hidden="true">
             <div class="promec-reel-card__inner">
               <video class="promec-reel-card__video" loop muted playsinline preload="none" poster="assets/customer-videos/cust_7_poster.jpg"></video>
               <div class="promec-reel-card__overlay">
                 <div class="promec-reel-card__play-icon">
                   <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </div>
+              </div>
+              <div class="promec-reel-card__bottom-info">
+                <p class="promec-reel-card__card-title">High-Pressure Rinse Test</p>
+                <p class="promec-reel-card__card-desc">Scooter wash test at Gujarat</p>
               </div>
             </div>
           </div>
@@ -1456,9 +1495,6 @@ backface-visibility: hidden;
 <div id="promec-reel-modal" class="promec-reel-modal" aria-hidden="true" role="dialog" aria-modal="true">
   <div class="promec-reel-modal__backdrop" data-close-modal></div>
   <div class="promec-reel-modal__dialog">
-        <div class="promec-reel-modal__header-info" id="promec-modal-header-info">
-      <span class="promec-reel-modal__title-tag" id="promec-modal-title">Customer Video</span>
-    </div>
     <button class="promec-reel-modal__close" data-close-modal aria-label="Close modal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1495,7 +1531,7 @@ backface-visibility: hidden;
   <div class="aqua-testimonials__container">
     <!-- Left Column: Copy -->
     <div class="aqua-testimonials__left">
-      <h2 class="promec-hero__heading" style="font-size: 44px; margin-bottom: 20px;">
+      <h2 class="promec-hero__heading" style="font-size: 42px; margin-bottom: 20px;">
         <span class="promec-hero__line-light">TRUSTED BY</span>
         <span class="promec-hero__line-bold">PROFESSIONALS</span>
       </h2>
@@ -1514,141 +1550,284 @@ backface-visibility: hidden;
             <!-- Card 1 -->
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
-                <div class="aqua-testimonials__avatar">V</div>
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/rahul-sharma1.webp" alt="Rahul Sharma" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
                 <div class="aqua-testimonials__author-info">
-                  <span class="aqua-testimonials__name">Vikramaditya Sharma</span>
-                  <span class="aqua-testimonials__role">Solar Plant Operations Head, Gujarat</span>
+                  <span class="aqua-testimonials__name">Rahul Sharma</span>
+                  <span class="aqua-testimonials__role">Car Detailing Studio Owner, Jaipur</span>
                 </div>
               </div>
               <p class="aqua-testimonials__text">
-                The Solar Panel cleaning kit paid for itself within the first three commercial site operations. The pressure consistency and water efficiency are phenomenal.
+                Cordless machine mein itna solid 1400 PSI pressure milega, socha nahi tha! Bina bijli socket ke kahin bhi car wash aur foam detailing aaram se ho jaati hai.
               </p>
             </div>
 
             <!-- Card 2 -->
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
-                <div class="aqua-testimonials__avatar">R</div>
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/ananya-rao1.webp" alt="Ananya Rao" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
                 <div class="aqua-testimonials__author-info">
-                  <span class="aqua-testimonials__name">Rajesh Kannan</span>
-                  <span class="aqua-testimonials__role">Owner, Apex Detailing Studio, Bengaluru</span>
+                  <span class="aqua-testimonials__name">Ananya Rao</span>
+                  <span class="aqua-testimonials__role">Homeowner &amp; Terrace Care, Bengaluru</span>
                 </div>
               </div>
               <p class="aqua-testimonials__text">
-                Indestructible induction motor. We run these cleaning machines 8 hours daily across luxury cars and superbikes, and they never skip a beat.
+                Ghar ki balcony, driveway aur garden area saaf karne ke liye best hai. Sirf 2 bucket paani mein poori safai ho jaati hai, aur chalane mein bhi kaafi easy hai.
               </p>
             </div>
 
             <!-- Card 3 -->
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
-                <div class="aqua-testimonials__avatar">H</div>
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/aditya-singh1.webp" alt="Aditya Singh" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
                 <div class="aqua-testimonials__author-info">
-                  <span class="aqua-testimonials__name">Harpreet Singh</span>
-                  <span class="aqua-testimonials__role">Commercial Fleet Director, Punjab</span>
+                  <span class="aqua-testimonials__name">Aditya Singh</span>
+                  <span class="aqua-testimonials__role">Commercial Fleet Manager, Chandigarh</span>
                 </div>
               </div>
               <p class="aqua-testimonials__text">
-                The 1400 PSI continuous delivery eliminated 40% of our manual washing turnaround time. Reliable gear for any serious Indian workshop.
+                Humari fleet ki daily washing ke liye yeh system game-changer sabit hua hai. Heavy-duty build quality hai aur wet/dry vacuum feature ek hi machine mein sab kaam kar deta hai.
               </p>
             </div>
 
-            <!-- Duplicate for Seamless Loop -->
-            <div class="aqua-testimonials__card" aria-hidden="true">
-              <div class="aqua-testimonials__author">
-                <div class="aqua-testimonials__avatar">V</div>
-                <div class="aqua-testimonials__author-info">
-                  <span class="aqua-testimonials__name">Vikramaditya Sharma</span>
-                  <span class="aqua-testimonials__role">Solar Plant Operations Head, Gujarat</span>
-                </div>
-              </div>
-              <p class="aqua-testimonials__text">
-                The Solar Panel cleaning kit paid for itself within the first three commercial site operations. The pressure consistency and water efficiency are phenomenal.
-              </p>
-            </div>
-
-            <div class="aqua-testimonials__card" aria-hidden="true">
-              <div class="aqua-testimonials__author">
-                <div class="aqua-testimonials__avatar">R</div>
-                <div class="aqua-testimonials__author-info">
-                  <span class="aqua-testimonials__name">Rajesh Kannan</span>
-                  <span class="aqua-testimonials__role">Owner, Apex Detailing Studio, Bengaluru</span>
-                </div>
-              </div>
-              <p class="aqua-testimonials__text">
-                Indestructible induction motor. We run these cleaning machines 8 hours daily across luxury cars and superbikes, and they never skip a beat.
-              </p>
-            </div>
-          </div>
-
-          <!-- Track 2 (Upward Scroll / Offset) -->
-          <div class="aqua-testimonials__track aqua-testimonials__track--down">
             <!-- Card 4 -->
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
-                <div class="aqua-testimonials__avatar">A</div>
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/priya-nair1.webp" alt="Priya Nair" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
                 <div class="aqua-testimonials__author-info">
-                  <span class="aqua-testimonials__name">Ananya Deshmukh</span>
-                  <span class="aqua-testimonials__role">Facility &amp; Property Care, Pune</span>
+                  <span class="aqua-testimonials__name">Priya Nair</span>
+                  <span class="aqua-testimonials__role">Facility &amp; Apartment Operations, Kochi</span>
                 </div>
               </div>
               <p class="aqua-testimonials__text">
-                Smooth, ultra-reliable, and easy to manoeuvre across multi-story estates and indoor upholstery. Couldn't ask for better high-pressure control.
+                Society ke common areas aur parking floor clean karne mein time aur paani dono save hota hai. 90-minute fast charging ki wajah se downtime bilkul nahi hota.
               </p>
             </div>
 
             <!-- Card 5 -->
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
-                <div class="aqua-testimonials__avatar">S</div>
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/arjun-mehta1.webp" alt="Arjun Mehta" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
                 <div class="aqua-testimonials__author-info">
-                  <span class="aqua-testimonials__name">Suresh Patel</span>
-                  <span class="aqua-testimonials__role">Industrial Maintenance Lead, Ahmedabad</span>
+                  <span class="aqua-testimonials__name">Arjun Mehta</span>
+                  <span class="aqua-testimonials__role">Doorstep Service Partner, Pune</span>
                 </div>
               </div>
               <p class="aqua-testimonials__text">
-                Built like a tank. We've used it in demanding factory and warehouse environments for over eight months with zero downtime.
-              </p>
-            </div>
-
-            <!-- Card 6 -->
-            <div class="aqua-testimonials__card">
-              <div class="aqua-testimonials__author">
-                <div class="aqua-testimonials__avatar">A</div>
-                <div class="aqua-testimonials__author-info">
-                  <span class="aqua-testimonials__name">Arun Verma</span>
-                  <span class="aqua-testimonials__role">Fleet &amp; Commercial Equipment Care, Delhi NCR</span>
-                </div>
-              </div>
-              <p class="aqua-testimonials__text">
-                Rips right through dried monsoon mud, road grime, and stubborn grease. The brass quick-connect fittings and high-pressure hose quality are top-tier.
+                Doorstep bike aur car wash service ke liye AquaForce 1400 ekdum perfect hai. Portable hai, two-wheeler pe aaram se le ja sakte hain aur battery backup bhi zabardast hai.
               </p>
             </div>
 
             <!-- Duplicate for Seamless Loop -->
             <div class="aqua-testimonials__card" aria-hidden="true">
               <div class="aqua-testimonials__author">
-                <div class="aqua-testimonials__avatar">A</div>
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/rahul-sharma1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
                 <div class="aqua-testimonials__author-info">
-                  <span class="aqua-testimonials__name">Ananya Deshmukh</span>
-                  <span class="aqua-testimonials__role">Facility &amp; Property Care, Pune</span>
+                  <span class="aqua-testimonials__name">Rahul Sharma</span>
+                  <span class="aqua-testimonials__role">Car Detailing Studio Owner, Jaipur</span>
                 </div>
               </div>
               <p class="aqua-testimonials__text">
-                Smooth, ultra-reliable, and easy to manoeuvre across multi-story estates and indoor upholstery. Couldn't ask for better high-pressure control.
+                Cordless machine mein itna solid 1400 PSI pressure milega, socha nahi tha! Bina bijli socket ke kahin bhi car wash aur foam detailing aaram se ho jaati hai.
               </p>
             </div>
 
             <div class="aqua-testimonials__card" aria-hidden="true">
               <div class="aqua-testimonials__author">
-                <div class="aqua-testimonials__avatar">S</div>
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/ananya-rao1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
                 <div class="aqua-testimonials__author-info">
-                  <span class="aqua-testimonials__name">Suresh Patel</span>
-                  <span class="aqua-testimonials__role">Industrial Maintenance Lead, Ahmedabad</span>
+                  <span class="aqua-testimonials__name">Ananya Rao</span>
+                  <span class="aqua-testimonials__role">Homeowner &amp; Terrace Care, Bengaluru</span>
                 </div>
               </div>
               <p class="aqua-testimonials__text">
-                Built like a tank. We've used it in demanding factory and warehouse environments for over eight months with zero downtime.
+                Ghar ki balcony, driveway aur garden area saaf karne ke liye best hai. Sirf 2 bucket paani mein poori safai ho jaati hai, aur chalane mein bhi kaafi easy hai.
+              </p>
+            </div>
+
+            <div class="aqua-testimonials__card" aria-hidden="true">
+              <div class="aqua-testimonials__author">
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/aditya-singh1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
+                <div class="aqua-testimonials__author-info">
+                  <span class="aqua-testimonials__name">Aditya Singh</span>
+                  <span class="aqua-testimonials__role">Commercial Fleet Manager, Chandigarh</span>
+                </div>
+              </div>
+              <p class="aqua-testimonials__text">
+                Humari fleet ki daily washing ke liye yeh system game-changer sabit hua hai. Heavy-duty build quality hai aur wet/dry vacuum feature ek hi machine mein sab kaam kar deta hai.
+              </p>
+            </div>
+
+            <div class="aqua-testimonials__card" aria-hidden="true">
+              <div class="aqua-testimonials__author">
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/priya-nair1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
+                <div class="aqua-testimonials__author-info">
+                  <span class="aqua-testimonials__name">Priya Nair</span>
+                  <span class="aqua-testimonials__role">Facility &amp; Apartment Operations, Kochi</span>
+                </div>
+              </div>
+              <p class="aqua-testimonials__text">
+                Society ke common areas aur parking floor clean karne mein time aur paani dono save hota hai. 90-minute fast charging ki wajah se downtime bilkul nahi hota.
+              </p>
+            </div>
+
+            <div class="aqua-testimonials__card" aria-hidden="true">
+              <div class="aqua-testimonials__author">
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/arjun-mehta1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
+                <div class="aqua-testimonials__author-info">
+                  <span class="aqua-testimonials__name">Arjun Mehta</span>
+                  <span class="aqua-testimonials__role">Doorstep Service Partner, Pune</span>
+                </div>
+              </div>
+              <p class="aqua-testimonials__text">
+                Doorstep bike aur car wash service ke liye AquaForce 1400 ekdum perfect hai. Portable hai, two-wheeler pe aaram se le ja sakte hain aur battery backup bhi zabardast hai.
+              </p>
+            </div>
+          </div>
+
+          <!-- Track 2 (Upward Scroll / Offset) -->
+          <div class="aqua-testimonials__track aqua-testimonials__track--down">
+            <!-- Card 6 -->
+            <div class="aqua-testimonials__card">
+              <div class="aqua-testimonials__author">
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/sneha-kapoor1.webp" alt="Sneha Kapoor" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
+                <div class="aqua-testimonials__author-info">
+                  <span class="aqua-testimonials__name">Sneha Kapoor</span>
+                  <span class="aqua-testimonials__role">Villa &amp; Property Manager, Gurugram</span>
+                </div>
+              </div>
+              <p class="aqua-testimonials__text">
+                Monsoon ki mitti aur purane stains bina zyada mehnat ke saaf ho jaate hain. Brass fittings aur hose ki quality dekh kar hi lagta hai ki kaafi durable machine hai.
+              </p>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="aqua-testimonials__card">
+              <div class="aqua-testimonials__author">
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/vikram-reddy1.webp" alt="Vikram Reddy" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
+                <div class="aqua-testimonials__author-info">
+                  <span class="aqua-testimonials__name">Vikram Reddy</span>
+                  <span class="aqua-testimonials__role">Industrial Maintenance Lead, Hyderabad</span>
+                </div>
+              </div>
+              <p class="aqua-testimonials__text">
+                Factory aur warehouse floors ke liye hum 6 mahine se use kar rahe hain. Continuous pressure delivery ekdum consistent hai aur abhi tak zero maintenance issue aaya hai.
+              </p>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="aqua-testimonials__card">
+              <div class="aqua-testimonials__author">
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/manoj-kumar1.webp" alt="Manoj Kumar" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
+                <div class="aqua-testimonials__author-info">
+                  <span class="aqua-testimonials__name">Manoj Kumar</span>
+                  <span class="aqua-testimonials__role">Site &amp; Solar Maintenance, Ahmedabad</span>
+                </div>
+              </div>
+              <p class="aqua-testimonials__text">
+                Site par jahan power point nahi hota wahan yeh machine bahut kaam aati hai. Battery performance solid hai aur water wastage bhi kaafi kam ho gaya hai.
+              </p>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="aqua-testimonials__card">
+              <div class="aqua-testimonials__author">
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/karthik-rao1.webp" alt="Karthik Rao" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
+                <div class="aqua-testimonials__author-info">
+                  <span class="aqua-testimonials__name">Karthik Rao</span>
+                  <span class="aqua-testimonials__role">Auto Workshop Partner, Chennai</span>
+                </div>
+              </div>
+              <p class="aqua-testimonials__text">
+                Customer cars aur superbikes ke liye daily 6-7 ghante chalate hain. Ek hi machine mein pressure washer aur vacuum hone se workshop ka kaam double fast ho gaya hai.
+              </p>
+            </div>
+
+            <!-- Duplicate for Seamless Loop -->
+            <div class="aqua-testimonials__card" aria-hidden="true">
+              <div class="aqua-testimonials__author">
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/sneha-kapoor1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
+                <div class="aqua-testimonials__author-info">
+                  <span class="aqua-testimonials__name">Sneha Kapoor</span>
+                  <span class="aqua-testimonials__role">Villa &amp; Property Manager, Gurugram</span>
+                </div>
+              </div>
+              <p class="aqua-testimonials__text">
+                Monsoon ki mitti aur purane stains bina zyada mehnat ke saaf ho jaate hain. Brass fittings aur hose ki quality dekh kar hi lagta hai ki kaafi durable machine hai.
+              </p>
+            </div>
+
+            <div class="aqua-testimonials__card" aria-hidden="true">
+              <div class="aqua-testimonials__author">
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/vikram-reddy1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
+                <div class="aqua-testimonials__author-info">
+                  <span class="aqua-testimonials__name">Vikram Reddy</span>
+                  <span class="aqua-testimonials__role">Industrial Maintenance Lead, Hyderabad</span>
+                </div>
+              </div>
+              <p class="aqua-testimonials__text">
+                Factory aur warehouse floors ke liye hum 6 mahine se use kar rahe hain. Continuous pressure delivery ekdum consistent hai aur abhi tak zero maintenance issue aaya hai.
+              </p>
+            </div>
+
+            <div class="aqua-testimonials__card" aria-hidden="true">
+              <div class="aqua-testimonials__author">
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/manoj-kumar1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
+                <div class="aqua-testimonials__author-info">
+                  <span class="aqua-testimonials__name">Manoj Kumar</span>
+                  <span class="aqua-testimonials__role">Site &amp; Solar Maintenance, Ahmedabad</span>
+                </div>
+              </div>
+              <p class="aqua-testimonials__text">
+                Site par jahan power point nahi hota wahan yeh machine bahut kaam aati hai. Battery performance solid hai aur water wastage bhi kaafi kam ho gaya hai.
+              </p>
+            </div>
+
+            <div class="aqua-testimonials__card" aria-hidden="true">
+              <div class="aqua-testimonials__author">
+                <div class="aqua-testimonials__avatar">
+                  <img src="assets/testimonials/karthik-rao1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                </div>
+                <div class="aqua-testimonials__author-info">
+                  <span class="aqua-testimonials__name">Karthik Rao</span>
+                  <span class="aqua-testimonials__role">Auto Workshop Partner, Chennai</span>
+                </div>
+              </div>
+              <p class="aqua-testimonials__text">
+                Customer cars aur superbikes ke liye daily 6-7 ghante chalate hain. Ek hi machine mein pressure washer aur vacuum hone se workshop ka kaam double fast ho gaya hai.
               </p>
             </div>
           </div>
@@ -1667,15 +1846,15 @@ backface-visibility: hidden;
     
     <!-- Left Column: Copy & Action -->
     <div class="aqua-cta-card__content">
-      <h2 class="aqua-cta-card__heading" data-word-reveal style="font-size: 48px;">
+      <h2 class="aqua-cta-card__heading" data-word-reveal style="font-size: 42px;">
         Ready to clean smarter?
       </h2>
       <p class="aqua-cta-card__desc">
         Explore our complete range of cleaning solutions and choose the system built for your needs. Engineered with raw power
       </p>
       <div class="aqua-cta-card__actions">
-        <a href="https://www.promectools.in/inquiryform" target="_blank" rel="noopener noreferrer" class="aqua-cta-card__btn" aria-label="Enquire Now">
-          ENQUIRE NOW
+        <a href="#applications" class="aqua-cta-card__btn" aria-label="Buy Now">
+          BUY NOW
         </a>
       </div>
     </div>
@@ -1706,31 +1885,89 @@ backface-visibility: hidden;
       <nav class="aqua-footer__nav-links" aria-label="Footer Navigation">
         <a href="/" class="aqua-footer__nav-link">Home</a>
         <a href="#features" class="aqua-footer__nav-link">Features</a>
-        <a href="#how-it-works" class="aqua-footer__nav-link">How It Works</a>
-        <a href="#" class="aqua-footer__nav-link">Return Policy</a>
+        <a href="/account" class="aqua-footer__nav-link">My Account</a>
+        <div class="aqua-footer__contact-dropdown" id="footerContactDropdown">
+          <button
+            type="button"
+            class="aqua-footer__nav-link aqua-footer__contact-trigger"
+            id="footerContactTrigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="footerContactMenu"
+          >
+            <span>Contact details</span>
+            <svg class="aqua-footer__contact-caret" width="9" height="6" viewBox="0 0 9 6" fill="currentColor" aria-hidden="true">
+              <path d="M0.5 0.75H8.5L4.5 5.25L0.5 0.75Z"></path>
+            </svg>
+          </button>
+
+          <div class="aqua-footer__contact-card" id="footerContactMenu" role="region" aria-label="Contact details" aria-hidden="true">
+            <div class="aqua-footer__contact-row-item">
+              <div class="aqua-footer__contact-icon-box" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div class="aqua-footer__contact-values">
+                <a href="tel:+917387588963" class="aqua-footer__contact-value" aria-label="Call Promec on +91 7387588963">+91 7387588963</a>
+                <a href="tel:+917020966483" class="aqua-footer__contact-value" aria-label="Call Promec on +91 7020966483">+91 7020966483</a>
+              </div>
+            </div>
+
+            <div class="aqua-footer__contact-row-item">
+              <div class="aqua-footer__contact-icon-box" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <div class="aqua-footer__contact-values">
+                <a href="mailto:promec.india@gmail.com" class="aqua-footer__contact-value" aria-label="Email Promec">promec.india@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="aqua-footer__contact-row-item">
+              <div class="aqua-footer__contact-icon-box" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="aqua-footer__contact-values">
+                <a
+                  href="https://maps.google.com/?q=868%2C+25th+Main+Road%2C+HSR+Layout%2C+Sector+1%2C+Bengaluru%2C+Karnataka+560102"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="aqua-footer__contact-value aqua-footer__contact-address"
+                  aria-label="Bengaluru Office Address"
+                >868, 25th Main Road, HSR Layout,<br>Sector 1, Bengaluru, Karnataka 560102</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </nav>
     </div>
 
-    <!-- Middle Giant Typography Watermark: PROMEC -->
+    <!-- Middle Giant Brand Watermark: PROMEC SVG Logo -->
     <div class="aqua-footer__watermark" aria-hidden="true">
-      <span>PROMEC</span>
-    </div>
-
-    <!-- Contact Info Row: Left Email, Right Phone -->
-    <div class="aqua-footer__contact-row">
-      <a href="tel:+917387588963" class="aqua-footer__contact-item" aria-label="Call Promec">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      <span>
+        <svg class="aqua-footer__watermark-svg" viewBox="47.1 86.2 399.1 22.2" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+          <defs>
+            <linearGradient id="promecFooterWatermarkGrad" gradientUnits="userSpaceOnUse" x1="0" y1="86.29" x2="0" y2="108.26">
+              <stop offset="0%" stop-color="#4b4e57" />
+              <stop offset="100%" stop-color="#141518" />
+            </linearGradient>
+          </defs>
+          <g fill="url(#promecFooterWatermarkGrad)">
+            <path d="M304.43,86.53h-0.83l-15.11,12.45c-0.44,0.22-0.68,0.55-1.27,0.09c-0.99-0.77-15.63-12.54-15.63-12.54H259.8l23.88,18.8c0,0,1.01,0.98,2.12,0.1c10.75-8.51,16.67-13.2,17.78-14.07c0.14-0.11,0.3-0.23,0.44-0.34c0.05-0.04,0.38,0,0.38,0.11c0,0.07,0,0.15,0,0.25c0.04,2.65,0.02,16.73,0.02,16.73h8.3V86.53H304.43L304.43,86.53z"/>
+            <path d="M378.62,86.29h-38.24c0,0-4.66,0.41-4.66,4.68v17.2h42.89v-4.04h-34.57v-5.7h34.57v-3.52h-34.57v-2.45c0,0,0.08-2.24,2.23-2.24h32.35V86.29z"/>
+            <path d="M446.12,86.29h-37.28c0,0-4.79,0.11-4.79,4.91v16.98h42.07v-4.15h-33.77v-10.6c0,0,0.05-3.24,3.17-3.24h30.6L446.12,86.29L446.12,86.29z"/>
+            <path d="M190.68,86.29c0,0-4.79,0.11-4.79,4.9v16.98h52.92V86.29H190.68z M194.19,104.11l0-10.7c0,0,0.05-3.24,3.17-3.24h33.12l0.02,13.94H194.19z"/>
+            <path d="M91.35,87.34c-1.77-0.68-4.1-1.02-5.84-1.02H47.16v21.94h8.32v-9.84h30.03c2.04,0,4.11-0.33,5.84-1c1.71-0.66,2.55-1.95,2.55-3.42v-2.82C93.9,89.68,93.05,88,91.35,87.34z M85.6,93.18c0,0.67-0.36,1.09-1.07,1.33c-0.7,0.26-2.02,0.39-3.95,0.39H55.48l0-4.69h25.09c1.93,0,3.25,0.13,3.96,0.38c0.72,0.26,1.07,0.71,1.07,1.33L85.6,93.18z"/>
+            <path d="M115.26,98.43v-3.52h33.41c1.9,0,3.22-0.12,3.95-0.37c0.72-0.25,1.08-0.7,1.08-1.37l0.01-1.24c0-0.63-0.36-1.07-1.08-1.33c-0.7-0.26-2.02-0.39-3.95-0.39h-33.41l-0.01-3.9h38.35c3.77,0,4.84,0.46,5.83,1.02c0.98,0.56,2.57,1.76,2.57,3.25v3.84c0,1.48-1.54,2.73-2.57,3.22c-1.03,0.48-2.04,0.79-5.83,0.79h-6.24l20.25,9.76h-14.15l-19.32-9.76h-10.57v0H115.26z"/>
+          </g>
         </svg>
-        <span>+91 7387588963</span>
-      </a>
-      <a href="mailto:promec.india@gmail.com" class="aqua-footer__contact-item" aria-label="Email Promec">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-        </svg>
-        <span>promec.india@gmail.com</span>
-      </a>
+      </span>
     </div>
 
     <!-- Divider Line -->
@@ -1778,13 +2015,15 @@ backface-visibility: hidden;
       </div>
 
       <div class="aqua-footer__legal">
-        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/refund-policy">Refund Policy</a>
         <span class="aqua-footer__legal-sep">|</span>
-        <a href="/terms-of-use">Terms of Use</a>
+        <a href="/return-policy">Return Policy</a>
         <span class="aqua-footer__legal-sep">|</span>
         <a href="/cancellation-policy">Cancelation Policy</a>
         <span class="aqua-footer__legal-sep">|</span>
-        <a href="/refund-policy">Refund Policy</a>
+        <a href="/terms-of-use">Terms of Use</a>
+        <span class="aqua-footer__legal-sep">|</span>
+        <a href="/privacy-policy">Privacy Policy</a>
       </div>
     </div>
 
@@ -1855,6 +2094,27 @@ backface-visibility: hidden;
     </div>
   </div>
 
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("aquaforce_user") || localStorage.getItem("promec_verified_user");
+        if (!raw) return;
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.phone) {
+          var btn = document.getElementById("promecNavAccountBtn");
+          var mobLabel = document.getElementById("promecMobileAccountLabel");
+          var name = (parsed.fullName || "").trim();
+          if (btn) {
+            btn.classList.add("is-signed-in");
+            btn.title = name ? "My Account (" + name + ")" : "My Account";
+          }
+          if (mobLabel && name) {
+            mobLabel.textContent = name + " • My Account & Orders";
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script type="module" src="/src/main.tsx"></script>
   <script src="slater-custom.js"></script>
   <script src="main.js"></script>
