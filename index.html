@@ -88,18 +88,17 @@ backface-visibility: hidden;
 </style>
 
 
-  <!-- Font: PP Neue Montreal & Geist Fallback -->
-  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/pp-neue-montreal">
+  <!-- Local Webfonts already bundled in custom-enhancements.css; keep Google Fonts with non-blocking swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-  <link href="https://db.onlinewebfonts.com/c/0a7244c5713b955d0a036a9fb039443b?family=Microgramma+W01+Bold+Extended" rel="stylesheet" type="text/css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/pressure-washer%20landing%20page%20final.webp" media="(min-width: 769px)">
+  <link rel="preload" as="image" href="assets/Mobile%20size%20portrait%20banner%201.webp" media="(max-width: 768px)">
 
   <!-- Local & Production Stylesheets -->
   <link rel="stylesheet" href="webflow-core.css">
   <link rel="stylesheet" href="slater-custom.css">
-  <link rel="stylesheet" href="custom-enhancements.css?v=20261208h">
+  <link rel="stylesheet" href="custom-enhancements.css?v=20261210a">
 
 <!-- Production Scripts -->
 <script defer src="https://cdn.prod.website-files.com/69c0f1e667a0fb75bfd742b5%2F66ba5a08efe71070f98dd10a%2F6a96c21986acf09fda71f4a1%2Fm7g644f2-1.1.1.js" type="text/javascript"></script><script defer src="https://cdn.prod.website-files.com/69c0f1e667a0fb75bfd742b5%2F689e5ba67671442434f3ca35%2F69df800f23592c54a56151c8%2Fhome_hero_css-1.0.0.js" type="text/javascript"></script>  <!-- Inline critical styling for Promec Luxury Preloader to guarantee zero FOUC -->
@@ -115,9 +114,9 @@ backface-visibility: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                  visibility 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
       pointer-events: auto;
       user-select: none;
     }
@@ -517,7 +516,7 @@ backface-visibility: hidden;
       <!-- Card 1: Autocare -->
       <a href="/aquaforceforautocare" id="category-autocare" class="promec-possibilities__card" aria-label="Autocare">
         <div class="promec-possibilities__card-img-wrap">
-          <img src="assets/categories/1.webp" alt="Autocare" class="promec-possibilities__card-img" loading="lazy" />
+          <img src="assets/categories/1.webp" alt="Autocare" class="promec-possibilities__card-img" loading="lazy" decoding="async" />
         </div>
         <div class="promec-possibilities__card-footer">
           <span class="promec-possibilities__card-label">AUTOCARE</span>
@@ -533,7 +532,7 @@ backface-visibility: hidden;
       <!-- Card 2: Service Partners -->
       <a href="/aquaforceforservicepartner" id="category-solarcare" class="promec-possibilities__card" aria-label="Service Partners">
         <div class="promec-possibilities__card-img-wrap">
-          <img src="assets/categories/2.webp" alt="Service Partners" class="promec-possibilities__card-img" loading="lazy" />
+          <img src="assets/categories/2.webp" alt="Service Partners" class="promec-possibilities__card-img" loading="lazy" decoding="async" />
         </div>
         <div class="promec-possibilities__card-footer">
           <span class="promec-possibilities__card-label">SERVICE PARTNERS</span>
@@ -549,7 +548,7 @@ backface-visibility: hidden;
       <!-- Card 3: Home Care -->
       <a href="https://www.promectools.in/inquiryform" id="category-homecare" target="_blank" rel="noopener noreferrer" class="promec-possibilities__card" aria-label="Home Care">
         <div class="promec-possibilities__card-img-wrap">
-          <img src="assets/categories/3.webp" alt="Home Care" class="promec-possibilities__card-img" loading="lazy" />
+          <img src="assets/categories/3.webp" alt="Home Care" class="promec-possibilities__card-img" loading="lazy" decoding="async" />
         </div>
         <div class="promec-possibilities__card-footer">
           <span class="promec-possibilities__card-label">HOME CARE</span>
@@ -565,7 +564,7 @@ backface-visibility: hidden;
       <!-- Card 4: Corporate Care -->
       <a href="https://www.promectools.in/inquiryform" id="category-commercial" target="_blank" rel="noopener noreferrer" class="promec-possibilities__card" aria-label="Corporate Care">
         <div class="promec-possibilities__card-img-wrap">
-          <img src="assets/categories/4.webp" alt="Corporate Care" class="promec-possibilities__card-img" loading="lazy" />
+          <img src="assets/categories/4.webp" alt="Corporate Care" class="promec-possibilities__card-img" loading="lazy" decoding="async" />
         </div>
         <div class="promec-possibilities__card-footer">
           <span class="promec-possibilities__card-label">CORPORATE CARE</span>
@@ -592,11 +591,10 @@ backface-visibility: hidden;
     <!-- 360 Hardware Video Loop -->
     <video
       class="promec-rotation-viewport__video"
-      autoplay
       loop
       muted
       playsinline
-      preload="auto"
+      preload="none"
       src="assets/pressure_washer_rotation-D--FSftX.mp4"
       poster="assets/washer_poster.webp"
       aria-label="AquaForce 1400 PSI 360 degree rotation"
@@ -773,7 +771,7 @@ backface-visibility: hidden;
               src="assets/why_aquaforce/new%20image%202.webp" 
               alt="Cleaning in Just 2 Buckets - For car, home, office and more" 
               class="promec-kf-slide__img" 
-              loading="eager" 
+              loading="lazy" decoding="async" 
             />
           </div>
 
@@ -865,36 +863,36 @@ backface-visibility: hidden;
       
       <!-- Original Set of Cards -->
       <div class="aqua-engineering__card">
-        <img src="assets/showcase/Office%20Cleaning.webp" alt="Office Cleaning" class="aqua-engineering__card-img" loading="lazy" />
+        <img src="assets/showcase/Office%20Cleaning.webp" alt="Office Cleaning" class="aqua-engineering__card-img" loading="lazy" decoding="async" />
       </div>
       <div class="aqua-engineering__card">
-        <img src="assets/showcase/Bike%20Cleaning.webp" alt="Bike Cleaning" class="aqua-engineering__card-img" loading="lazy" />
+        <img src="assets/showcase/Bike%20Cleaning.webp" alt="Bike Cleaning" class="aqua-engineering__card-img" loading="lazy" decoding="async" />
       </div>
       <div class="aqua-engineering__card">
-        <img src="assets/showcase/Car%20Wash.webp" alt="Car Wash" class="aqua-engineering__card-img" loading="lazy" />
+        <img src="assets/showcase/Car%20Wash.webp" alt="Car Wash" class="aqua-engineering__card-img" loading="lazy" decoding="async" />
       </div>
       <div class="aqua-engineering__card">
-        <img src="assets/showcase/Home%20Cleaning%20Outdoor.webp" alt="Outdoor Home Cleaning" class="aqua-engineering__card-img" loading="lazy" />
+        <img src="assets/showcase/Home%20Cleaning%20Outdoor.webp" alt="Outdoor Home Cleaning" class="aqua-engineering__card-img" loading="lazy" decoding="async" />
       </div>
       <div class="aqua-engineering__card">
-        <img src="assets/showcase/Industrial%20Cleaning.webp" alt="Industrial Cleaning" class="aqua-engineering__card-img" loading="lazy" />
+        <img src="assets/showcase/Industrial%20Cleaning.webp" alt="Industrial Cleaning" class="aqua-engineering__card-img" loading="lazy" decoding="async" />
       </div>
 
       <!-- Duplicated Set for Seamless Infinite Loop -->
       <div class="aqua-engineering__card" aria-hidden="true">
-        <img src="assets/showcase/Office%20Cleaning.webp" alt="" class="aqua-engineering__card-img" loading="lazy" />
+        <img src="assets/showcase/Office%20Cleaning.webp" alt="" class="aqua-engineering__card-img" loading="lazy" decoding="async" />
       </div>
       <div class="aqua-engineering__card" aria-hidden="true">
-        <img src="assets/showcase/Bike%20Cleaning.webp" alt="" class="aqua-engineering__card-img" loading="lazy" />
+        <img src="assets/showcase/Bike%20Cleaning.webp" alt="" class="aqua-engineering__card-img" loading="lazy" decoding="async" />
       </div>
       <div class="aqua-engineering__card" aria-hidden="true">
-        <img src="assets/showcase/Car%20Wash.webp" alt="" class="aqua-engineering__card-img" loading="lazy" />
+        <img src="assets/showcase/Car%20Wash.webp" alt="" class="aqua-engineering__card-img" loading="lazy" decoding="async" />
       </div>
       <div class="aqua-engineering__card" aria-hidden="true">
-        <img src="assets/showcase/Home%20Cleaning%20Outdoor.webp" alt="" class="aqua-engineering__card-img" loading="lazy" />
+        <img src="assets/showcase/Home%20Cleaning%20Outdoor.webp" alt="" class="aqua-engineering__card-img" loading="lazy" decoding="async" />
       </div>
       <div class="aqua-engineering__card" aria-hidden="true">
-        <img src="assets/showcase/Industrial%20Cleaning.webp" alt="" class="aqua-engineering__card-img" loading="lazy" />
+        <img src="assets/showcase/Industrial%20Cleaning.webp" alt="" class="aqua-engineering__card-img" loading="lazy" decoding="async" />
       </div>
 
     </div>
@@ -1146,77 +1144,77 @@ backface-visibility: hidden;
       <!-- Tile 1: Top Left - Home Cleaning Outdoor -->
       <div class="promec-scatter__tile promec-scatter__tile--1" data-scatter-speed="0.95">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/highlights/Home%20Cleaning%20Outdoor.webp" alt="Home and Outdoor Care" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Home%20Cleaning%20Outdoor.webp" alt="Home and Outdoor Care" class="promec-scatter__img" loading="lazy" decoding="async" />
         </div>
       </div>
 
       <!-- Tile 2: Top Center-Left - Industrial & Solar Cleaning -->
       <div class="promec-scatter__tile promec-scatter__tile--2" data-scatter-speed="1.05">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/highlights/Industrial%20Cleaning.webp" alt="Industrial and Solar Cleaning" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Industrial%20Cleaning.webp" alt="Industrial and Solar Cleaning" class="promec-scatter__img" loading="lazy" decoding="async" />
         </div>
       </div>
 
       <!-- Tile 3: Top Center - Office Cleaning -->
       <div class="promec-scatter__tile promec-scatter__tile--3" data-scatter-speed="0.9">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/highlights/Office%20Cleaning.webp" alt="Commercial Office Care" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Office%20Cleaning.webp" alt="Commercial Office Care" class="promec-scatter__img" loading="lazy" decoding="async" />
         </div>
       </div>
 
       <!-- Tile 4: Top Center-Right - Black SUV Spray -->
       <div class="promec-scatter__tile promec-scatter__tile--4" data-scatter-speed="1.1">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/highlights/new%20image%202.webp" alt="AquaForce High-Pressure Car Spray" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/new%20image%202.webp" alt="AquaForce High-Pressure Car Spray" class="promec-scatter__img" loading="lazy" decoding="async" />
         </div>
       </div>
 
       <!-- Tile 5: Top Right - Garage Car Wash -->
       <div class="promec-scatter__tile promec-scatter__tile--5" data-scatter-speed="0.95">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/highlights/Car%20Wash.webp" alt="Garage Car Wash Scene" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Car%20Wash.webp" alt="Garage Car Wash Scene" class="promec-scatter__img" loading="lazy" decoding="async" />
         </div>
       </div>
 
       <!-- Tile 6: Mid Left - Bike Cleaning -->
       <div class="promec-scatter__tile promec-scatter__tile--6" data-scatter-speed="1.0">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/highlights/Bike%20Cleaning.webp" alt="Bike Cleaning" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Bike%20Cleaning.webp" alt="Bike Cleaning" class="promec-scatter__img" loading="lazy" decoding="async" />
         </div>
       </div>
 
       <!-- Tile 7: Mid Right - Automotive Detailing Wash -->
       <div class="promec-scatter__tile promec-scatter__tile--7" data-scatter-speed="1.0">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/highlights/Car%20wash%201.webp" alt="Automotive Detailing Wash" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Car%20wash%201.webp" alt="Automotive Detailing Wash" class="promec-scatter__img" loading="lazy" decoding="async" />
         </div>
       </div>
 
       <!-- Tile 8: Bottom Left - Outdoor Cleaning -->
       <div class="promec-scatter__tile promec-scatter__tile--8" data-scatter-speed="1.08">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/highlights/Outdoor%20cleaning.webp" alt="Outdoor Pressure Washing" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Outdoor%20cleaning.webp" alt="Outdoor Pressure Washing" class="promec-scatter__img" loading="lazy" decoding="async" />
         </div>
       </div>
 
       <!-- Tile 9: Bottom Center-Left - Home Wash -->
       <div class="promec-scatter__tile promec-scatter__tile--9" data-scatter-speed="0.92">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/highlights/Home%20wash.webp" alt="Home Patio Wash Cleaning" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/Home%20wash.webp" alt="Home Patio Wash Cleaning" class="promec-scatter__img" loading="lazy" decoding="async" />
         </div>
       </div>
 
       <!-- Tile 10: Bottom Center-Right - Portable Pressure-Washing Kit -->
       <div class="promec-scatter__tile promec-scatter__tile--10" data-scatter-speed="1.06">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/Tropical%20Driveway%20Pressure-Washing%20Kit.webp" alt="Portable Pressure-Washing Kit" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/Tropical%20Driveway%20Pressure-Washing%20Kit.webp" alt="Portable Pressure-Washing Kit" class="promec-scatter__img" loading="lazy" decoding="async" />
         </div>
       </div>
 
       <!-- Tile 11: Bottom Right - AquaForce Versatile Cleaning -->
       <div class="promec-scatter__tile promec-scatter__tile--11" data-scatter-speed="0.95">
         <div class="promec-scatter__tile-inner">
-          <img src="assets/highlights/new%20image%203.webp" alt="AquaForce Versatile Cleaning" class="promec-scatter__img" loading="lazy" />
+          <img src="assets/highlights/new%20image%203.webp" alt="AquaForce Versatile Cleaning" class="promec-scatter__img" loading="lazy" decoding="async" />
         </div>
       </div>
 
@@ -1551,7 +1549,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/rahul-sharma1.webp" alt="Rahul Sharma" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/rahul-sharma1.webp" alt="Rahul Sharma" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Rahul Sharma</span>
@@ -1567,7 +1565,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/ananya-rao1.webp" alt="Ananya Rao" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/ananya-rao1.webp" alt="Ananya Rao" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Ananya Rao</span>
@@ -1583,7 +1581,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/aditya-singh1.webp" alt="Aditya Singh" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/aditya-singh1.webp" alt="Aditya Singh" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Aditya Singh</span>
@@ -1599,7 +1597,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/priya-nair1.webp" alt="Priya Nair" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/priya-nair1.webp" alt="Priya Nair" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Priya Nair</span>
@@ -1615,7 +1613,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/arjun-mehta1.webp" alt="Arjun Mehta" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/arjun-mehta1.webp" alt="Arjun Mehta" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Arjun Mehta</span>
@@ -1631,7 +1629,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card" aria-hidden="true">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/rahul-sharma1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/rahul-sharma1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Rahul Sharma</span>
@@ -1646,7 +1644,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card" aria-hidden="true">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/ananya-rao1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/ananya-rao1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Ananya Rao</span>
@@ -1661,7 +1659,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card" aria-hidden="true">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/aditya-singh1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/aditya-singh1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Aditya Singh</span>
@@ -1676,7 +1674,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card" aria-hidden="true">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/priya-nair1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/priya-nair1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Priya Nair</span>
@@ -1691,7 +1689,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card" aria-hidden="true">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/arjun-mehta1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/arjun-mehta1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Arjun Mehta</span>
@@ -1710,7 +1708,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/sneha-kapoor1.webp" alt="Sneha Kapoor" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/sneha-kapoor1.webp" alt="Sneha Kapoor" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Sneha Kapoor</span>
@@ -1726,7 +1724,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/vikram-reddy1.webp" alt="Vikram Reddy" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/vikram-reddy1.webp" alt="Vikram Reddy" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Vikram Reddy</span>
@@ -1742,7 +1740,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/manoj-kumar1.webp" alt="Manoj Kumar" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/manoj-kumar1.webp" alt="Manoj Kumar" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Manoj Kumar</span>
@@ -1758,7 +1756,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/karthik-rao1.webp" alt="Karthik Rao" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/karthik-rao1.webp" alt="Karthik Rao" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Karthik Rao</span>
@@ -1774,7 +1772,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card" aria-hidden="true">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/sneha-kapoor1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/sneha-kapoor1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Sneha Kapoor</span>
@@ -1789,7 +1787,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card" aria-hidden="true">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/vikram-reddy1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/vikram-reddy1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Vikram Reddy</span>
@@ -1804,7 +1802,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card" aria-hidden="true">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/manoj-kumar1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/manoj-kumar1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Manoj Kumar</span>
@@ -1819,7 +1817,7 @@ backface-visibility: hidden;
             <div class="aqua-testimonials__card" aria-hidden="true">
               <div class="aqua-testimonials__author">
                 <div class="aqua-testimonials__avatar">
-                  <img src="assets/testimonials/karthik-rao1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" />
+                  <img src="assets/testimonials/karthik-rao1.webp" alt="" class="aqua-testimonials__avatar-img" loading="lazy" decoding="async" />
                 </div>
                 <div class="aqua-testimonials__author-info">
                   <span class="aqua-testimonials__name">Karthik Rao</span>
@@ -2059,7 +2057,7 @@ backface-visibility: hidden;
       </svg>
     </button>
     <div class="bunny-lightbox__calc">
-      <video class="bunny-lightbox-player__video" playsinline preload="metadata" loop>
+      <video class="bunny-lightbox-player__video" playsinline preload="none" loop>
         <source src="assets/asmr_promec_laptop.mp4" type="video/mp4">
         <source src="assets/asmr_promec_laptop.webm" type="video/webm">
       </video>

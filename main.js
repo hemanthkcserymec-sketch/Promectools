@@ -2308,7 +2308,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initScatterParallax();
 
-  // 360° Hardware Rotation Video Playback Controller
+  // 360° Hardware Rotation Video Playback Controller (viewport-gated)
   function initRotationVideo() {
     const video = document.querySelector('.promec-rotation-viewport__video');
     if (!video) return;
@@ -2330,7 +2330,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    playVideo();
+    const pauseVideo = () => {
+      if (!video.paused) {
+        video.pause();
+      }
+    };
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(
@@ -2338,17 +2342,17 @@ document.addEventListener("DOMContentLoaded", () => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               playVideo();
+            } else {
+              pauseVideo();
             }
           });
         },
-        { rootMargin: "300px 0px", threshold: 0.01 }
+        { rootMargin: "250px 0px", threshold: 0.01 }
       );
       observer.observe(video);
-    }
-
-    video.addEventListener("pause", () => {
+    } else {
       playVideo();
-    });
+    }
   }
 
   initRotationVideo();
@@ -2744,10 +2748,28 @@ document.addEventListener("DOMContentLoaded", () => {
       let isHovered = false;
       let isManualPaused = false;
       const halfCount = Math.floor(cards.length / 2);
+      let cachedHalfWidth = 0;
+
+      function measureHalfWidth() {
+        if (halfCount <= 0 || !cards[0] || !cards[halfCount]) {
+          cachedHalfWidth = 0;
+          return 0;
+        }
+        cachedHalfWidth = cards[halfCount].offsetLeft - cards[0].offsetLeft;
+        return cachedHalfWidth;
+      }
 
       function getHalfWidth() {
-        if (halfCount <= 0 || !cards[0] || !cards[halfCount]) return 0;
-        return cards[halfCount].offsetLeft - cards[0].offsetLeft;
+        return cachedHalfWidth > 0 ? cachedHalfWidth : measureHalfWidth();
+      }
+
+      if (typeof ResizeObserver !== "undefined" && track) {
+        const trackResizeObs = new ResizeObserver(() => {
+          measureHalfWidth();
+        });
+        trackResizeObs.observe(track);
+      } else {
+        window.addEventListener("resize", measureHalfWidth, { passive: true });
       }
 
       function wrapScrollLeft() {
@@ -3103,7 +3125,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let progress = 0;
     const startTime = performance.now();
-    const duration = 1600; // 1.6s smooth cinematic presentation
+    const duration = 350; // Fast preloader reveal
     let dismissed = false;
 
     function dismissPreloader() {
@@ -3121,8 +3143,8 @@ document.addEventListener("DOMContentLoaded", () => {
         // Cleanup preloader after transition
         setTimeout(() => {
           preloader.style.display = "none";
-        }, 700);
-      }, 150);
+        }, 300);
+      }, 60);
     }
 
     const interval = setInterval(() => {
@@ -3143,7 +3165,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       clearInterval(interval);
       dismissPreloader();
-    }, 2000);
+    }, 550);
   }
 
   // -------------------------------------------------------------
