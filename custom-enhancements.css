@@ -3304,6 +3304,49 @@ div.btn-icon-link.theme-yellow:hover .btn-icon-content {
   text-decoration: none !important;
 }
 
+/* Scroll-triggered left-to-right text selection sweep (preserves exact final style) */
+.aqua-engineering__lead-highlight.is-hl-ready {
+  transition: none !important;
+}
+
+.aqua-engineering__lead-highlight.is-hl-ready:not(.is-highlight-complete) {
+  background: transparent !important;
+  color: #334155 !important;
+}
+
+.aqua-hl-word {
+  display: inline;
+  padding: 1px 0;
+  color: inherit;
+  background-color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 0.09s ease, color 0.09s ease;
+}
+
+.aqua-hl-word--first {
+  padding-left: 4px;
+  margin-left: -4px;
+}
+
+.aqua-hl-word--last {
+  padding-right: 4px;
+  margin-right: -4px;
+}
+
+.aqua-hl-word.is-lit {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.aqua-engineering__lead-highlight.is-highlight-complete .aqua-hl-word {
+  background-color: transparent !important;
+  color: inherit !important;
+  padding: 0;
+  margin: 0;
+  transition: none !important;
+}
+
 .aqua-highlight-pin {
   position: relative;
   display: inline-block;
@@ -3312,6 +3355,17 @@ div.btn-icon-link.theme-yellow:hover .btn-icon-content {
   background: #a1a1aa;
   vertical-align: -0.18em;
   pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aqua-engineering__lead-highlight.is-hl-ready .aqua-highlight-pin:not(.is-visible) {
+  opacity: 0;
+  transform: scaleY(0.35);
+}
+
+.aqua-highlight-pin.is-visible {
+  opacity: 1;
+  transform: scaleY(1);
 }
 
 .aqua-highlight-pin--start {
@@ -6489,7 +6543,7 @@ section#applications,
   border-radius: 6px !important;
 }
 
-/* Desktop Tile Coordinates & Sizes (Exact 5-2-4 Orbital Arrangement around Centered Headline) */
+/* Desktop Tile Coordinates & Sizes (Balanced 5-2-3 Orbital Arrangement around Centered Headline) */
 .promec-scatter__tile--1  { left: 6.9%;  top: 13.5%; width: 110px; height: 96px;  z-index: 3; }
 .promec-scatter__tile--2  { left: 24.3%; top: 14.5%; width: 92px;  height: 88px;  z-index: 3; }
 .promec-scatter__tile--3  { left: 45.7%; top: 6.8%;  width: 118px; height: 112px; z-index: 3; }
@@ -6499,10 +6553,9 @@ section#applications,
 .promec-scatter__tile--6  { left: 10.1%; top: 43.2%; width: 100px; height: 94px;  z-index: 3; }
 .promec-scatter__tile--7  { left: 82.5%; top: 42.8%; width: 100px; height: 94px;  z-index: 3; }
 
-.promec-scatter__tile--8  { left: 16.5%; top: 69.8%; width: 102px; height: 96px;  z-index: 3; }
-.promec-scatter__tile--9  { left: 34.0%; top: 74.2%; width: 98px;  height: 98px;  z-index: 3; }
-.promec-scatter__tile--10 { left: 58.0%; top: 73.2%; width: 108px; height: 106px; z-index: 3; }
-.promec-scatter__tile--11 { left: 77.0%; top: 70.6%; width: 106px; height: 100px; z-index: 3; }
+.promec-scatter__tile--8  { left: 17.5%; top: 70.2%; width: 104px; height: 98px;  z-index: 3; }
+.promec-scatter__tile--9  { left: 46.5%; top: 74.0%; width: 106px; height: 102px; z-index: 3; }
+.promec-scatter__tile--11 { left: 75.5%; top: 70.2%; width: 106px; height: 100px; z-index: 3; }
 
 /* Headline Wrapper - Perfectly Centered in the Section */
 .promec-scatter__headline-wrap {
@@ -6572,24 +6625,23 @@ section#applications,
   .promec-scatter__tile--5  { width: 88px !important; height: 84px !important; left: 85% !important;  top: 12% !important; }
   .promec-scatter__tile--6  { width: 82px !important; height: 78px !important; left: 7% !important;   top: 43% !important; }
   .promec-scatter__tile--7  { width: 82px !important; height: 78px !important; left: 84% !important;  top: 43% !important; }
-  .promec-scatter__tile--8  { width: 84px !important; height: 78px !important; left: 13% !important;  top: 70% !important; }
-  .promec-scatter__tile--9  { width: 80px !important; height: 80px !important; left: 32% !important;  top: 75% !important; }
-  .promec-scatter__tile--10 { width: 88px !important; height: 86px !important; left: 57% !important;  top: 74% !important; }
-  .promec-scatter__tile--11 { width: 86px !important; height: 82px !important; left: 77% !important;  top: 70% !important; }
+  .promec-scatter__tile--8  { width: 84px !important; height: 78px !important; left: 15% !important;  top: 70% !important; }
+  .promec-scatter__tile--9  { width: 88px !important; height: 84px !important; left: 45% !important;  top: 74% !important; }
+  .promec-scatter__tile--11 { width: 86px !important; height: 82px !important; left: 76% !important;  top: 70% !important; }
 }
 
-/* Mobile Responsiveness */
+/* Mobile Responsiveness (Exact 6-tile orbital ring: 3 above headline, 3 below headline) */
 @media (max-width: 767px) {
   .promec-scatter-section {
-    min-height: 520px !important;
-    max-height: 560px !important;
+    min-height: 500px !important;
+    max-height: 540px !important;
     padding: 28px 0 12px !important;
   }
   .promec-scatter__inner {
     padding: 0 16px !important;
-    height: 480px !important;
-    min-height: 480px !important;
-    max-height: 520px !important;
+    height: 460px !important;
+    min-height: 460px !important;
+    max-height: 500px !important;
   }
   .promec-scatter__headline-wrap {
     padding: 10px 0 !important;
@@ -6609,19 +6661,19 @@ section#applications,
   .promec-scatter__img {
     border-radius: 6px !important;
   }
-  /* Hide outer crowded tiles on narrow mobile screens, keeping a clean orbital ring */
+  /* Keep 6 clean tiles on mobile (3 above + 3 below), hide extras */
   .promec-scatter__tile--2,
   .promec-scatter__tile--4,
   .promec-scatter__tile--7,
   .promec-scatter__tile--11 {
     display: none !important;
   }
-  /* Top Row on Mobile (3 balanced tiles) */
+  /* Top Row on Mobile (3 balanced tiles above headline) */
   .promec-scatter__tile--1 {
     display: block !important;
-    left: 4% !important;
+    left: 5% !important;
     right: auto !important;
-    top: 8% !important;
+    top: 9% !important;
     width: 82px !important;
     height: 76px !important;
   }
@@ -6636,43 +6688,35 @@ section#applications,
   .promec-scatter__tile--5 {
     display: block !important;
     left: auto !important;
-    right: 4% !important;
-    top: 8% !important;
+    right: 5% !important;
+    top: 9% !important;
     width: 82px !important;
     height: 78px !important;
   }
-  /* Flanking Mid Sides on Mobile */
+  /* Bottom Row on Mobile (3 balanced tiles below headline) */
   .promec-scatter__tile--6 {
     display: block !important;
-    left: 4% !important;
+    left: 5% !important;
     right: auto !important;
-    top: 67% !important;
-    width: 80px !important;
-    height: 76px !important;
+    top: 68% !important;
+    width: 82px !important;
+    height: 78px !important;
   }
   .promec-scatter__tile--8 {
     display: block !important;
-    left: 28% !important;
+    left: calc(50% - 45px) !important;
     right: auto !important;
-    top: 76% !important;
-    width: 78px !important;
-    height: 76px !important;
+    top: 73% !important;
+    width: 90px !important;
+    height: 84px !important;
   }
   .promec-scatter__tile--9 {
     display: block !important;
     left: auto !important;
-    right: 26% !important;
-    top: 76% !important;
-    width: 78px !important;
-    height: 76px !important;
-  }
-  .promec-scatter__tile--10 {
-    display: block !important;
-    left: auto !important;
-    right: 4% !important;
-    top: 67% !important;
+    right: 5% !important;
+    top: 68% !important;
     width: 82px !important;
-    height: 80px !important;
+    height: 78px !important;
   }
 }
 

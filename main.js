@@ -1872,6 +1872,107 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         );
       }
+
+      // Scroll-triggered highlight sweep for #engineering black text highlights
+      const highlightSpans = Array.from(
+        engSection.querySelectorAll(".aqua-engineering__lead-highlight")
+      );
+      if (highlightSpans.length > 0) {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const prepared = highlightSpans.map((span) => {
+          const startPin = span.querySelector(".aqua-highlight-pin--start");
+          const endPin = span.querySelector(".aqua-highlight-pin--end");
+
+          // Extract text nodes inside span while keeping pins intact
+          const textChunks = [];
+          span.childNodes.forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE) {
+              textChunks.push(node.textContent || "");
+            }
+          });
+          const fullText = textChunks.join("");
+          const tokens = fullText.match(/\S+\s*/g) || [fullText];
+
+          span.innerHTML = "";
+          if (startPin) span.appendChild(startPin);
+
+          const wordEls = tokens.map((tok, idx) => {
+            const w = document.createElement("span");
+            w.className = "aqua-hl-word";
+            if (idx === 0) w.classList.add("aqua-hl-word--first");
+            if (idx === tokens.length - 1) w.classList.add("aqua-hl-word--last");
+            w.textContent = tok;
+            span.appendChild(w);
+            return w;
+          });
+
+          if (endPin) span.appendChild(endPin);
+
+          if (reducedMotion) {
+            span.classList.add("is-hl-ready", "is-highlight-complete");
+            if (startPin) startPin.classList.add("is-visible");
+            if (endPin) endPin.classList.add("is-visible");
+            wordEls.forEach((w) => w.classList.add("is-lit"));
+          } else {
+            span.classList.add("is-hl-ready");
+          }
+
+          return { span, startPin, endPin, wordEls };
+        });
+
+        if (!reducedMotion && "IntersectionObserver" in window) {
+          let hasAnimated = false;
+          const playHighlightSequence = () => {
+            if (hasAnimated) return;
+            hasAnimated = true;
+
+            let offsetMs = 320;
+            const stepMs = 68;
+
+            prepared.forEach(({ span, startPin, endPin, wordEls }) => {
+              const phraseStart = offsetMs;
+              setTimeout(() => {
+                if (startPin) startPin.classList.add("is-visible");
+              }, Math.max(0, phraseStart - 40));
+
+              wordEls.forEach((wordEl, idx) => {
+                setTimeout(() => {
+                  wordEl.classList.add("is-lit");
+                }, phraseStart + idx * stepMs);
+              });
+
+              const phraseEnd = phraseStart + wordEls.length * stepMs + 160;
+              setTimeout(() => {
+                if (endPin) endPin.classList.add("is-visible");
+                span.classList.add("is-highlight-complete");
+              }, phraseEnd);
+
+              offsetMs = phraseEnd + 110;
+            });
+          };
+
+          const gridEl = engSection.querySelector(".aqua-engineering__grid") || engSection;
+          const obs = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  playHighlightSequence();
+                  obs.disconnect();
+                }
+              });
+            },
+            { threshold: 0.2 }
+          );
+          obs.observe(gridEl);
+        } else if (!reducedMotion) {
+          prepared.forEach(({ span, startPin, endPin, wordEls }) => {
+            span.classList.add("is-highlight-complete");
+            if (startPin) startPin.classList.add("is-visible");
+            if (endPin) endPin.classList.add("is-visible");
+            wordEls.forEach((w) => w.classList.add("is-lit"));
+          });
+        }
+      }
     }
 
     // -----------------------------------------------------------
