@@ -8226,7 +8226,8 @@ body.promec-preloader-active {
 }
 
 #cta-banner.aqua-cta-banner {
-  margin-top: 0 !important;
+  margin-top: -4px !important;
+  padding-top: 40px !important;
 }
 
 #cta-banner .aqua-cta-card__visual {
@@ -8249,7 +8250,8 @@ body.promec-preloader-active {
   }
 
   #cta-banner.aqua-cta-banner {
-    margin-top: 0 !important;
+    margin-top: -4px !important;
+    padding-top: 32px !important;
   }
 
   #cta-banner .aqua-cta-card__visual {
