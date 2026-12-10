@@ -4932,14 +4932,17 @@ div.nav {
 .nav__bar,
 .promec-nav-menu,
 .promec-nav-link,
+.promec-nav-link span,
 .promec-nav-dropdown,
 .promec-nav-dropdown-toggle,
+.promec-nav-dropdown-toggle span,
 .promec-nav-dropdown-menu,
 .promec-dropdown-item,
 .promec-dropdown-item__title,
 .promec-dropdown-item__desc,
 .promec-nav-actions,
 .promec-nav-cta-btn,
+.promec-nav-cta-btn span,
 .nav__content,
 .nav__content .nav-link__p,
 .hamburger-category-section,
@@ -5045,7 +5048,7 @@ div.nav {
   font-weight: 500 !important;
   color: #ffffff !important;
   text-decoration: none !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: 0.01em !important;
   padding: 6px 0 !important;
   background: transparent !important;
   border: none !important;
@@ -5080,6 +5083,14 @@ div.nav {
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
+}
+
+.promec-nav-dropdown-toggle span {
+  font-weight: inherit !important;
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  line-height: inherit !important;
+  color: inherit !important;
 }
 
 .promec-nav-dropdown-chevron {
