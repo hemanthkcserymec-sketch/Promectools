@@ -5,6 +5,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/admin",
+      "destination": "https://promec-admin.vercel.app/admin"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://promec-admin.vercel.app/admin/:path*"
+    },
+    {
       "source": "/aquaforceforautocare",
       "destination": "https://aquaforceautocare.vercel.app/aquaforceforautocare"
     },
