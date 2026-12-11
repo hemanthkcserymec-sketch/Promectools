@@ -3257,7 +3257,7 @@ div.btn-icon-link.theme-yellow:hover .btn-icon-content {
   padding: 80px 0 110px;
   box-sizing: border-box;
   overflow: hidden;
-  border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-top: none !important;
 }
 
 /* Full-Bleed Infinite Horizontal Marquee Wrap (Right to Left) */
