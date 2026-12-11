@@ -329,12 +329,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Close mobile menu if open
       const navWrap = document.querySelector(".navigation");
+      const mobileBackdropEl = document.getElementById("promecMobileBackdrop");
+      const navContent = document.querySelector(".nav__content");
       if (navWrap && navWrap.getAttribute("data-menu-open") === "true") {
-        const navContent = document.querySelector(".nav__content");
         navWrap.setAttribute("data-menu-open", "false");
-        if (navContent && typeof gsap !== "undefined") {
-          gsap.to(navContent, { autoAlpha: 0, duration: 0.35, ease: "power2.in" });
-        }
+        if (navContent) navContent.classList.remove("is-active");
+        if (mobileBackdropEl) mobileBackdropEl.classList.remove("is-active");
+        document.body.style.overflow = "";
       }
     });
   });
@@ -393,6 +394,15 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
+
+    // Close mobile dropdown card if triggered from inside mobile navigation
+    const openNavWrap = document.querySelector('.navigation[data-menu-open="true"]');
+    if (openNavWrap) {
+      openNavWrap.setAttribute("data-menu-open", "false");
+      document.querySelector(".nav__content")?.classList.remove("is-active");
+      document.getElementById("promecMobileBackdrop")?.classList.remove("is-active");
+      document.body.style.overflow = "";
+    }
 
     const offset = getApplicationsScrollOffset(targetEl);
     if (typeof lenis !== "undefined" && lenis) {
@@ -496,13 +506,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // -------------------------------------------------------------
-  // 9. PRIMARY NAVIGATION & TWO-TIER HAMBURGER MENU
+  // 9. PRIMARY NAVIGATION & FLOATING MOBILE CARD MENU
   // -------------------------------------------------------------
   const navWrap = document.querySelector(".navigation");
   const navToggle = document.querySelector(".nav__toggle");
   const navContent = document.querySelector(".nav__content");
-  const navClose = document.querySelector(".nav__close");
-  const menuItems = document.querySelectorAll('[data-menu="item"]');
+  const mobileBackdrop = document.getElementById("promecMobileBackdrop");
+  const mobileCatToggle = document.getElementById("promecMobileCatToggle");
+  const mobileCatList = document.getElementById("promecMobileCatList");
+
+  if (mobileCatToggle && mobileCatList) {
+    mobileCatToggle.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const willExpand = !mobileCatList.classList.contains("is-open");
+      mobileCatList.classList.toggle("is-open", willExpand);
+      mobileCatToggle.classList.toggle("is-open", willExpand);
+      mobileCatToggle.setAttribute("aria-expanded", willExpand ? "true" : "false");
+    });
+  }
 
   if (navToggle && navContent) {
     function toggleMenu(open) {
@@ -512,39 +534,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (willOpen) {
         navContent.classList.add("is-active");
+        if (mobileBackdrop) mobileBackdrop.classList.add("is-active");
         document.body.style.overflow = "hidden";
-        if (typeof gsap !== "undefined") {
-          gsap.to(navContent, {
-            autoAlpha: 1,
-            x: "0%",
-            duration: 0.35,
-            ease: "power2.out"
-          });
-          gsap.fromTo(
-            menuItems,
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, stagger: 0.05, duration: 0.35, ease: "power2.out", delay: 0.05 }
-          );
-        } else {
-          navContent.style.opacity = "1";
-          navContent.style.visibility = "visible";
-          navContent.style.transform = "translateX(0%)";
-        }
       } else {
         navContent.classList.remove("is-active");
+        if (mobileBackdrop) mobileBackdrop.classList.remove("is-active");
         document.body.style.overflow = "";
-        if (typeof gsap !== "undefined") {
-          gsap.to(navContent, {
-            autoAlpha: 0,
-            x: "-100%",
-            duration: 0.28,
-            ease: "power2.in"
-          });
-        } else {
-          navContent.style.opacity = "0";
-          navContent.style.visibility = "hidden";
-          navContent.style.transform = "translateX(-100%)";
-        }
       }
     }
 
@@ -552,6 +547,14 @@ document.addEventListener("DOMContentLoaded", () => {
       e.stopPropagation();
       toggleMenu();
     });
+
+    if (mobileBackdrop) {
+      mobileBackdrop.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleMenu(false);
+      });
+    }
 
     document.querySelectorAll('[data-nav-close], .nav__close').forEach(btn => {
       btn.addEventListener("click", (e) => {

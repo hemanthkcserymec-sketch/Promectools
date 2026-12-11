@@ -746,131 +746,220 @@ div.nav.theme-light {
   .nav__toggle {
     display: flex !important;
   }
-  .nav__content {
+  .promec-mobile-backdrop {
     position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    max-height: 100dvh !important;
-    background-color: #0c0e12 !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, 0.7) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    z-index: 99990 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.22s ease, visibility 0.22s ease !important;
+  }
+  [data-menu-open="true"] .promec-mobile-backdrop,
+  .promec-mobile-backdrop.is-active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .nav__content.promec-mobile-card {
+    position: fixed !important;
+    top: 72px !important;
+    left: 16px !important;
+    right: 16px !important;
+    bottom: auto !important;
+    width: auto !important;
+    max-width: 440px !important;
+    height: auto !important;
+    max-height: calc(100dvh - 88px) !important;
+    margin: 0 auto !important;
+    background: rgba(11, 12, 14, 0.96) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 16px !important;
+    padding: 20px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85) !important;
     color: #ffffff !important;
     z-index: 99999 !important;
     pointer-events: none !important;
     opacity: 0 !important;
     visibility: hidden !important;
-    transform: translateX(-100%) !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    align-items: stretch !important;
+    transform: translateY(-8px) !important;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease !important;
+    display: block !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     box-sizing: border-box !important;
   }
-  .nav__content.is-active,
-  [data-menu-open="true"] .nav__content {
+  .nav__content.promec-mobile-card.is-active,
+  [data-menu-open="true"] .nav__content.promec-mobile-card {
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
-    transform: translateX(0) !important;
+    transform: translateY(0) !important;
   }
-  .nav__content-header {
+  .promec-mobile-menu-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .promec-mobile-nav-link {
+    display: block !important;
+    padding: 10px 12px !important;
+    border-radius: 8px !important;
+    font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+  }
+  .promec-mobile-nav-link:hover,
+  .promec-mobile-nav-link:active {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+  }
+  .promec-mobile-accordion {
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 6px 0 !important;
+    margin: 2px 0 !important;
+  }
+  .promec-mobile-cat-toggle {
+    width: 100% !important;
+    box-sizing: border-box !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    padding: 16px 20px !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
+    padding: 9px 12px !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    outline: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+  }
+  .promec-mobile-cat-toggle:hover,
+  .promec-mobile-cat-toggle:focus-visible {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+  }
+  .promec-mobile-cat-toggle.is-open {
+    border-color: rgba(255, 255, 255, 0.45) !important;
+    color: #ffffff !important;
+  }
+  .promec-mobile-cat-chevron {
+    color: rgba(255, 255, 255, 0.65) !important;
+    transition: transform 0.2s ease, color 0.2s ease !important;
     flex-shrink: 0 !important;
-    background: #0c0e12 !important;
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 100000 !important;
   }
-  .nav__content-header .promec-nav-logo-img {
-    height: 18px !important;
-    width: auto !important;
-    display: block !important;
+  .promec-mobile-cat-toggle.is-open .promec-mobile-cat-chevron {
+    transform: rotate(180deg) !important;
+    color: #ffffff !important;
   }
-  .nav__close {
-    position: static !important;
+  .promec-mobile-cat-list {
+    display: none !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding: 6px 4px 4px 8px !important;
+  }
+  .promec-mobile-cat-list.is-open {
+    display: flex !important;
+  }
+  .promec-mobile-cat-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 9px 12px !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+  }
+  .promec-mobile-cat-item:hover,
+  .promec-mobile-cat-item:active {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+  }
+  .promec-mobile-cat-item__icon {
+    width: 30px !important;
+    height: 30px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    width: 40px !important;
-    height: 40px !important;
-    min-width: 40px !important;
-    min-height: 40px !important;
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    border-radius: 50% !important;
     color: #ffffff !important;
-    cursor: pointer !important;
-    pointer-events: auto !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    outline: none !important;
-    transition: background 0.2s ease, transform 0.2s ease !important;
+    flex-shrink: 0 !important;
   }
-  .nav__close:hover,
-  .nav__close:active {
-    background: rgba(255, 255, 255, 0.2) !important;
-    transform: scale(0.96) !important;
-  }
-  .nav__close svg {
-    width: 20px !important;
-    height: 20px !important;
-    stroke: #ffffff !important;
-    stroke-width: 2.2 !important;
-    display: block !important;
-  }
-  .nav__inner {
-    width: 100% !important;
-    height: auto !important;
-    max-height: none !important;
-    min-height: 0 !important;
-    padding: 24px 20px 48px !important;
+  .promec-mobile-cat-item__text {
     display: flex !important;
     flex-direction: column !important;
-    justify-content: flex-start !important;
-    align-items: stretch !important;
-    overflow: visible !important;
-    box-sizing: border-box !important;
+    min-width: 0 !important;
     flex: 1 1 auto !important;
   }
-  .nav__content .nav-link__p {
-    color: #ffffff !important;
-    font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 20px !important;
-    font-weight: 600 !important;
-    line-height: 1.4 !important;
-  }
-  .nav__content .hamburger-category-section .nav-link__p {
+  .promec-mobile-cat-item__title {
+    font-family: "Montserrat", "PP Neue Montreal", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     font-size: 15px !important;
-    font-weight: 500 !important;
-    color: #cbd5e1 !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: #ffffff !important;
   }
-  .nav__ul.is-menu {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    gap: 12px !important;
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
+  .promec-mobile-cat-item__desc {
+    font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.35 !important;
+    color: #a1a1aa !important;
+    margin-top: 2px !important;
   }
-  .nav__li {
-    margin: 0 !important;
-    padding: 0 !important;
-    height: auto !important;
+  .promec-mobile-buy-btn {
+    margin-top: 6px !important;
+    width: 100% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    background: #0066cc !important;
+    color: #ffffff !important;
+    font-family: "Montserrat", "Open Sans", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    padding: 14px 20px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 102, 204, 0.4) !important;
+    transition: background-color 0.2s ease, transform 0.15s ease !important;
+    box-sizing: border-box !important;
+  }
+  .promec-mobile-buy-btn:hover,
+  .promec-mobile-buy-btn:active {
+    background: #0052b3 !important;
+    color: #ffffff !important;
+  }
+  [data-menu-open="true"] .nav__toggle-bar:first-child {
+    transform: translateY(3.5px) rotate(45deg) !important;
+  }
+  [data-menu-open="true"] .nav__toggle-bar:last-child {
+    transform: translateY(-3.5px) rotate(-45deg) !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .promec-mobile-backdrop,
+  .nav__content.promec-mobile-card {
+    display: none !important;
   }
 }
 
@@ -5328,14 +5417,22 @@ div.nav {
   justify-content: space-between !important;
   width: 100% !important;
   padding: 10px 12px !important;
-  border-radius: 10px !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  border: none !important;
   color: #38bdf8 !important;
   font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-size: 15px !important;
+  font-size: 16px !important;
   font-weight: 600 !important;
   text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+  box-sizing: border-box !important;
+}
+
+.promec-mobile-account-link:hover,
+.promec-mobile-account-link:active {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
 }
 
 .promec-mobile-account-link__left {
