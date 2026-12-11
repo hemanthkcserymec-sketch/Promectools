@@ -2130,14 +2130,10 @@ backface-visibility: hidden;
         var parsed = JSON.parse(raw);
         if (parsed && parsed.phone) {
           var btn = document.getElementById("promecNavAccountBtn");
-          var mobLabel = document.getElementById("promecMobileAccountLabel");
           var name = (parsed.fullName || "").trim();
           if (btn) {
             btn.classList.add("is-signed-in");
             btn.title = name ? "My Account (" + name + ")" : "My Account";
-          }
-          if (mobLabel && name) {
-            mobLabel.textContent = name + " • My Account & Orders";
           }
         }
       } catch (e) {}
