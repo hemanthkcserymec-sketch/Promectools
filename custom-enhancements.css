@@ -8207,9 +8207,7 @@ body.promec-preloader-active {
 }
 
 /* ========================================================================= */
-/* UNIFIED SECTION VERTICAL PADDING (MATCHING TRUSTED BY PROFESSIONALS)      */
-/* Desktop: padding-top 36px, padding-bottom 28px                            */
-/* Mobile (<= 768px): padding-top 28px, padding-bottom 12px                  */
+/* UNIFIED SECTION VERTICAL PADDING (38px TOP & 38px BOTTOM FOR ALL SECTIONS)  */
 /* ========================================================================= */
 #features.promec-features-bar,
 #applications.promec-possibilities-section,
@@ -8221,13 +8219,13 @@ body.promec-preloader-active {
 #customer-videos.promec-reels-section.promec-customer-videos-section,
 #testimonials.aqua-testimonials,
 #cta-banner.aqua-cta-banner {
-  padding-top: 36px !important;
-  padding-bottom: 28px !important;
+  padding-top: 38px !important;
+  padding-bottom: 38px !important;
 }
 
 #cta-banner.aqua-cta-banner {
   margin-top: -4px !important;
-  padding-top: 40px !important;
+  padding-top: 42px !important;
 }
 
 #cta-banner .aqua-cta-card__visual {
@@ -8245,13 +8243,13 @@ body.promec-preloader-active {
   #customer-videos.promec-reels-section.promec-customer-videos-section,
   #testimonials.aqua-testimonials,
   #cta-banner.aqua-cta-banner {
-    padding-top: 28px !important;
-    padding-bottom: 12px !important;
+    padding-top: 38px !important;
+    padding-bottom: 38px !important;
   }
 
   #cta-banner.aqua-cta-banner {
     margin-top: -4px !important;
-    padding-top: 32px !important;
+    padding-top: 42px !important;
   }
 
   #cta-banner .aqua-cta-card__visual {
