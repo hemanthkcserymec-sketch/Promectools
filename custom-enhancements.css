@@ -7452,6 +7452,15 @@ section#applications,
   filter: invert(1) !important;
 }
 
+.promec-kf-item[data-kf-index="0"] .promec-kf-item__icon-wrap img.promec-kf-item__icon-img {
+  filter: none !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  transform: scale(1.28) !important;
+}
+
 .promec-kf-item.is-active .promec-kf-item__icon-wrap {
   display: flex !important;
 }
