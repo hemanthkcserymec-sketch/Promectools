@@ -7449,7 +7449,7 @@ section#applications,
   max-width: none !important;
   display: block !important;
   object-fit: contain !important;
-  filter: brightness(0) invert(1) !important;
+  filter: invert(1) !important;
 }
 
 .promec-kf-item.is-active .promec-kf-item__icon-wrap {

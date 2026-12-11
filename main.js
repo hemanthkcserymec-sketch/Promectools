@@ -4,6 +4,37 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  const MEDIA_CDN_BASE = (
+    document.querySelector('meta[name="promec-media-cdn"]')?.getAttribute("content") ||
+    window.PROMEC_MEDIA_CDN_URL ||
+    ""
+  ).trim().replace(/\/+$/, "");
+
+  const R2_VIDEO_PATH_MAP = {
+    "pressure_washer_rotation-D--FSftX.mp4": "assets/pressure_washer_rotation-D--FSftX.mp4",
+    "asmr_promec_laptop.mp4": "assets/asmr_promec_laptop.mp4",
+    "asmr_promec_laptop.webm": "assets/asmr_promec_laptop.webm",
+  };
+
+  function resolveCdnMediaSrc(rawSrc) {
+    if (!MEDIA_CDN_BASE || !rawSrc || /^https?:\/\//i.test(rawSrc)) return rawSrc;
+    const cleaned = rawSrc.replace(/^\.\//, "").replace(/^\//, "");
+    const dehashed = cleaned.replace(/-[A-Za-z0-9_-]{8}(\.(?:mp4|webm|webp|jpg|jpeg|png))$/i, "$1");
+    const file = dehashed.split("/").pop() || "";
+    if (R2_VIDEO_PATH_MAP[file]) return `${MEDIA_CDN_BASE}/${R2_VIDEO_PATH_MAP[file]}`;
+    if (/^reel_\d+(?:_full)?\.mp4$/i.test(file)) return `${MEDIA_CDN_BASE}/assets/reels/${file}`;
+    if (/^cust_\d+(?:_full)?\.mp4$/i.test(file)) return `${MEDIA_CDN_BASE}/assets/customer-videos/${file}`;
+    return `${MEDIA_CDN_BASE}/${dehashed}`;
+  }
+
+  if (MEDIA_CDN_BASE) {
+    document.querySelectorAll("video[src], video source[src], [data-full-video], [data-bunny-lightbox-src]").forEach((el) => {
+      if (el.hasAttribute("src")) el.setAttribute("src", resolveCdnMediaSrc(el.getAttribute("src")));
+      if (el.hasAttribute("data-full-video")) el.setAttribute("data-full-video", resolveCdnMediaSrc(el.getAttribute("data-full-video")));
+      if (el.hasAttribute("data-bunny-lightbox-src")) el.setAttribute("data-bunny-lightbox-src", resolveCdnMediaSrc(el.getAttribute("data-bunny-lightbox-src")));
+    });
+  }
+
   // -------------------------------------------------------------
   // 1. GSAP & EASING INITIALIZATION
   // -------------------------------------------------------------
@@ -1341,7 +1372,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const timelineProgress = lightbox ? lightbox.querySelector("[data-player-progress]") : null;
   const timelineBar = lightbox ? lightbox.querySelector(".bunny-lightbox-player__timeline, [data-player-timeline]") : null;
 
-  const RELEASE_VIDEO_SRC = "assets/asmr_promec_laptop.mp4";
+  const RELEASE_VIDEO_SRC = resolveCdnMediaSrc("assets/asmr_promec_laptop.mp4");
 
   function updatePlayPauseIcons(isPaused) {
     if (!lightbox) return;
@@ -2988,7 +3019,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const maskRect = mask.getBoundingClientRect();
         let playingCount = 0;
-        const maxPlaying = 3; // Hard limit on active decoders per carousel
+        const maxPlaying = window.innerWidth <= 768 ? 1 : 2; // Keep concurrent video decoders light, especially on mobile
 
         cards.forEach((card) => {
           const vid = card.querySelector(".promec-reel-card__video");

@@ -87,8 +87,19 @@ const localProxy = {
   },
 };
 
+function mediaCdnMetaPlugin(): Plugin {
+  const cdnUrl = (process.env.VITE_MEDIA_CDN_URL || '').trim().replace(/\/+$/, '');
+  return {
+    name: 'promec-media-cdn-meta',
+    transformIndexHtml(html) {
+      if (!cdnUrl) return html;
+      return html.replace('</head>', `  <meta name="promec-media-cdn" content="${cdnUrl}" />\n</head>`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), copyStaticAssets()],
+  plugins: [react(), copyStaticAssets(), mediaCdnMetaPlugin()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './'),
