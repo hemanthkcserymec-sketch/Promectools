@@ -6095,6 +6095,7 @@ section#applications,
   background-color: #ffffff !important;
   background: #ffffff !important;
   padding: 64px 0 72px !important;
+  scroll-margin-top: 116px !important;
   z-index: 5 !important;
   box-sizing: border-box !important;
 }
@@ -6220,6 +6221,8 @@ section#applications,
 }
 
 .promec-possibilities__card {
+  position: relative !important;
+  z-index: 1 !important;
   display: flex !important;
   flex-direction: column !important;
   background: #ffffff !important;
@@ -6236,8 +6239,8 @@ section#applications,
 
 .promec-possibilities__card:hover {
   transform: translateY(-4px) !important;
-  box-shadow: 0 12px 24px -4px rgba(16, 24, 40, 0.08), 0 4px 10px rgba(16, 24, 40, 0.03) !important;
-  border-color: #d0d5dd !important;
+  box-shadow: 0 18px 36px -8px rgba(37, 99, 235, 0.16), 0 0 24px rgba(56, 189, 248, 0.14) !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
 }
 
 .promec-possibilities__card-img-wrap {
@@ -6441,30 +6444,65 @@ section#applications,
   }
 }
 
-/* Auto-highlighted selection line on Autocare card when arriving from Buy Now */
+/* Auto-highlighted ambient glow behind card when arriving from Buy Now (no black border) */
 .promec-possibilities__card.is-auto-highlighted {
   position: relative !important;
-  border-color: #0c0d10 !important;
-  box-shadow: 0 0 0 2px #0c0d10, 0 14px 30px rgba(12, 13, 16, 0.14) !important;
-  transform: translateY(-4px) !important;
-  animation: promecAutocareSelectPulse 1.6s cubic-bezier(0.16, 1, 0.3, 1) 2 !important;
+  z-index: 4 !important;
+  border-color: rgba(59, 130, 246, 0.32) !important;
+  box-shadow: 0 20px 44px -8px rgba(37, 99, 235, 0.26), 0 0 34px 4px rgba(56, 189, 248, 0.24) !important;
+  transform: translateY(-6px) !important;
+  animation: promecAutocareSelectGlow 1.8s cubic-bezier(0.16, 1, 0.3, 1) 2 !important;
+}
+
+.promec-possibilities__card.is-auto-highlighted::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -10px !important;
+  border-radius: 24px !important;
+  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.38) 0%, rgba(37, 99, 235, 0.22) 55%, rgba(37, 99, 235, 0) 78%) !important;
+  filter: blur(14px) !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  animation: promecAutocareHaloBreath 1.8s ease-in-out 2 !important;
 }
 
 .promec-possibilities__card.is-auto-highlighted .promec-possibilities__card-arrow {
-  background: #000000 !important;
+  background: #0f172a !important;
   color: #ffffff !important;
   transform: translateX(2px) !important;
 }
 
-@keyframes promecAutocareSelectPulse {
+@keyframes promecAutocareSelectGlow {
   0% {
-    box-shadow: 0 0 0 0px rgba(12, 13, 16, 0.85), 0 8px 20px rgba(12, 13, 16, 0.10);
+    box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.12), 0 0 12px rgba(56, 189, 248, 0.12);
   }
   50% {
-    box-shadow: 0 0 0 3px #0c0d10, 0 0 0 7px rgba(12, 13, 16, 0.18), 0 16px 32px rgba(12, 13, 16, 0.16);
+    box-shadow: 0 24px 52px -6px rgba(37, 99, 235, 0.34), 0 0 42px 8px rgba(56, 189, 248, 0.32);
   }
   100% {
-    box-shadow: 0 0 0 2px #0c0d10, 0 14px 30px rgba(12, 13, 16, 0.14);
+    box-shadow: 0 20px 44px -8px rgba(37, 99, 235, 0.26), 0 0 34px 4px rgba(56, 189, 248, 0.24);
+  }
+}
+
+@keyframes promecAutocareHaloBreath {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  section#applications,
+  .promec-possibilities-section {
+    scroll-margin-top: 92px !important;
   }
 }
 

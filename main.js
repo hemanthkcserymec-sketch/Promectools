@@ -284,10 +284,12 @@ document.addEventListener("DOMContentLoaded", () => {
         setActiveNavLink("solutions");
         const el = document.getElementById("applications") || document.getElementById("engineering");
         if (el) {
+          const navOffset = getApplicationsScrollOffset(el);
           if (typeof lenis !== "undefined" && lenis) {
-            lenis.scrollTo(el, { offset: -60, duration: 1.0 });
+            lenis.scrollTo(el, { offset: navOffset, duration: 1.0 });
           } else {
-            el.scrollIntoView({ behavior: "smooth" });
+            const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY + navOffset);
+            window.scrollTo({ top, behavior: "smooth" });
           }
         }
       } else if (target === "about") {
@@ -338,6 +340,17 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Smooth scroll for CTA hash links (e.g. Buy Now -> #applications)
+  function getApplicationsScrollOffset(targetEl) {
+    if (!targetEl || targetEl.id !== "applications") return -60;
+    const isMob = window.innerWidth <= 768;
+    if (isMob) return -92;
+    const navBarEl = document.querySelector(".nav__bar");
+    const navHeight = navBarEl ? navBarEl.getBoundingClientRect().height : 64;
+    // Leave generous breathing room below the floating pill navbar so the entire
+    // "ONE SYSTEM / MULTIPLE / POSSIBILITIES" heading and all 4 cards sit cleanly in view.
+    return -Math.max(118, Math.round(navHeight + 56));
+  }
+
   let autocareHighlightTimer = null;
   let autocareClearTimer = null;
 
@@ -368,23 +381,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.querySelectorAll('.promec-hero__btn-primary[href^="#"], .aqua-cta-card__btn[href^="#"]').forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      const href = btn.getAttribute("href");
-      if (!href || href.length <= 1) return;
-      const targetEl = document.querySelector(href);
-      if (!targetEl) return;
-      e.preventDefault();
-      if (typeof lenis !== "undefined" && lenis) {
-        lenis.scrollTo(targetEl, { offset: -60, duration: 1.0 });
-      } else {
-        targetEl.scrollIntoView({ behavior: "smooth" });
-      }
-      if (href === "#applications") {
-        triggerAutocareAutoHighlight();
-      }
-    });
-  });
+  // Capture-phase click handler prevents Webflow/hash default scrolling from overriding navbar clearance
+  document.addEventListener("click", (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('.promec-hero__btn-primary[href^="#"], .aqua-cta-card__btn[href^="#"], a[href="#applications"]') : null;
+    if (!btn) return;
+    const href = btn.getAttribute("href");
+    if (!href || href.length <= 1) return;
+    const targetEl = document.querySelector(href);
+    if (!targetEl) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+
+    const offset = getApplicationsScrollOffset(targetEl);
+    if (typeof lenis !== "undefined" && lenis) {
+      lenis.scrollTo(targetEl, { offset, duration: 1.0 });
+    } else {
+      const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY + offset);
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+    if (href === "#applications") {
+      triggerAutocareAutoHighlight();
+    }
+  }, true);
 
   // Categories Dropdown click toggle (for mobile / accessibility)
   const catDropdown = document.getElementById("promec-categories-dropdown");
