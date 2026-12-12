@@ -11,6 +11,8 @@ document.addEventListener("DOMContentLoaded", () => {
   ).trim().replace(/\/+$/, "");
 
   const R2_VIDEO_PATH_MAP = {
+    "Untitled video.mp4": "assets/Untitled%20video.mp4",
+    "Untitled%20video.mp4": "assets/Untitled%20video.mp4",
     "pressure_washer_rotation-D--FSftX.mp4": "assets/pressure_washer_rotation-D--FSftX.mp4",
     "asmr_promec_laptop.mp4": "assets/asmr_promec_laptop.mp4",
     "asmr_promec_laptop.webm": "assets/asmr_promec_laptop.webm",
@@ -2654,9 +2656,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentIndex = 0;
     let autoTimer = null;
-    let isUserPaused = false;
-    let isSectionVisible = true;
-    const CYCLE_DURATION = 3500; // ms per slide (smooth rotation)
+    const CYCLE_DURATION = 2000; // ms per slide (2 seconds)
 
     function activateSlide(index) {
       if (index < 0 || index >= items.length) return;
@@ -2686,14 +2686,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function nextSlide() {
-      if (isUserPaused || !isSectionVisible) return;
       const next = (currentIndex + 1) % items.length;
       activateSlide(next);
     }
 
     function startAuto() {
       stopAuto();
-      activateSlide(currentIndex);
       autoTimer = setInterval(nextSlide, CYCLE_DURATION);
     }
 
@@ -2716,34 +2714,8 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // Pause on hover
-    section.addEventListener("mouseenter", () => {
-      isUserPaused = true;
-    });
-
-    section.addEventListener("mouseleave", () => {
-      isUserPaused = false;
-    });
-
-    // Pause when out of viewport
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            isSectionVisible = entry.isIntersecting;
-            if (isSectionVisible) {
-              startAuto();
-            } else {
-              stopAuto();
-            }
-          });
-        },
-        { threshold: 0.15 }
-      );
-      observer.observe(section);
-    } else {
-      startAuto();
-    }
+    activateSlide(currentIndex);
+    startAuto();
   }
 
   // -------------------------------------------------------------

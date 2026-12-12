@@ -8313,7 +8313,6 @@ body.promec-preloader-active {
 /* ========================================================================= */
 #features.promec-features-bar,
 #applications.promec-possibilities-section,
-#washer-rotation.promec-rotation-viewport,
 #why-aquaforce.promec-key-features-section,
 #engineering.aqua-engineering,
 #our-works.promec-reels-section,
@@ -8323,6 +8322,11 @@ body.promec-preloader-active {
 #cta-banner.aqua-cta-banner {
   padding-top: 40px !important;
   padding-bottom: 40px !important;
+}
+
+#washer-rotation.promec-rotation-viewport {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
 }
 
 #cta-banner.aqua-cta-banner {
