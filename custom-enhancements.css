@@ -5924,7 +5924,7 @@ div.nav {
 /* Mobile & Tablet Responsiveness */
 @media (max-width: 991px) {
   .promec-hero-section {
-    background-image: url('assets/Mobile size portrait banner 1.webp') !important;
+    background-image: url('assets/home page banner 1.webp') !important;
     background-position: center bottom !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
