@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ).trim().replace(/\/+$/, "");
 
   const R2_VIDEO_PATH_MAP = {
+    "Logo_Removal_Final_Render_V1.mp4": "assets/Logo_Removal_Final_Render_V1.mp4",
     "Aquaforce_Anim_Final.mp4": "assets/Aquaforce_Anim_Final.mp4",
     "Untitled video.mp4": "assets/Untitled%20video.mp4",
     "Untitled%20video.mp4": "assets/Untitled%20video.mp4",
