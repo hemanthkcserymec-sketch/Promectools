@@ -3266,8 +3266,13 @@ div.btn-icon-link.theme-yellow:hover .btn-icon-content {
   margin-right: calc(-50vw + 50%);
   overflow: hidden;
   margin-bottom: 0 !important;
+  contain: layout style;
   mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.aqua-engineering__marquee-wrap.is-offscreen .aqua-engineering__marquee-track {
+  animation-play-state: paused !important;
 }
 
 .aqua-engineering__marquee-track {
@@ -3276,7 +3281,6 @@ div.btn-icon-link.theme-yellow:hover .btn-icon-content {
   width: max-content;
   animation: aquaMarqueeLeft 35s linear infinite;
   transform: translate3d(0, 0, 0);
-  will-change: transform;
 }
 
 @keyframes aquaMarqueeLeft {
@@ -3654,6 +3658,10 @@ div.btn-icon-link.theme-yellow:hover .btn-icon-content {
   -webkit-clip-path: inset(0) !important;
 }
 
+.aqua-testimonials__marquee-wrap.is-offscreen .aqua-testimonials__track {
+  animation-play-state: paused !important;
+}
+
 .aqua-testimonials__track {
   display: flex;
   flex-direction: column;
@@ -3671,10 +3679,10 @@ div.btn-icon-link.theme-yellow:hover .btn-icon-content {
 
 @keyframes aquaTestimonialScrollUp {
   0% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateY(-50%);
+    transform: translate3d(0, -50%, 0);
   }
 }
 

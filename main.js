@@ -618,9 +618,12 @@ document.addEventListener("DOMContentLoaded", () => {
   let lastScrolledState = null;
   let lastNearTopState = null;
 
-  function updateNavScrollState() {
+  function updateNavScrollState(e) {
     if (!navBar) return;
-    const currentY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+    const currentY =
+      e && typeof e.scroll === "number"
+        ? e.scroll
+        : window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
     const isScrolled = currentY > 30;
     if (lastScrolledState !== isScrolled) {
       lastScrolledState = isScrolled;
@@ -2363,7 +2366,7 @@ document.addEventListener("DOMContentLoaded", () => {
             trigger: footer,
             start: "top bottom",
             end: "bottom bottom",
-            scrub: 0.5,
+            scrub: true,
             invalidateOnRefresh: true,
           },
         }
@@ -2381,7 +2384,7 @@ document.addEventListener("DOMContentLoaded", () => {
             trigger: footer,
             start: "top 95%",
             end: "bottom bottom",
-            scrub: 0.5,
+            scrub: true,
             invalidateOnRefresh: true,
           },
         }
@@ -2400,7 +2403,7 @@ document.addEventListener("DOMContentLoaded", () => {
             trigger: footer,
             start: isDesktop ? "top 75%" : "top 80%",
             end: "bottom bottom",
-            scrub: 0.5,
+            scrub: true,
             invalidateOnRefresh: true,
           },
         }
@@ -2409,6 +2412,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   initFooterParallax();
+
+  // Pause off-screen infinite CSS marquees (#engineering & #testimonials) to cut GPU compositing/paint work
+  function initOffscreenMarqueePause() {
+    if (!("IntersectionObserver" in window)) return;
+    const targets = document.querySelectorAll(".aqua-engineering__marquee-wrap, .aqua-testimonials__marquee-wrap");
+    if (!targets.length) return;
+    targets.forEach((el) => el.classList.add("is-offscreen"));
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
+        });
+      },
+      { rootMargin: "150px 0px", threshold: 0.01 }
+    );
+    targets.forEach((el) => obs.observe(el));
+  }
+  initOffscreenMarqueePause();
 
   // -------------------------------------------------------------
   // 22. IMMERSIVE FLOATING TILES SCATTER PARALLAX (WOLVERINE EDITORIAL EFFECT)
@@ -2422,46 +2443,30 @@ document.addEventListener("DOMContentLoaded", () => {
     const tiles = scatterSection.querySelectorAll(".promec-scatter__tile");
     if (!tiles.length) return;
 
+    const scatterTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: scatterSection,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    });
+
     tiles.forEach((tile) => {
       const rawSpeed = parseFloat(tile.getAttribute("data-scatter-speed")) || 1.0;
-      // Gentle scroll parallax that preserves the balanced 11-tile orbital ring
       const travel = (isMobile ? 24 : 44) * rawSpeed;
-      const startY = -travel * 0.45;
-      const endY = travel * 0.55;
-
-      gsap.fromTo(
+      scatterTl.fromTo(
         tile,
-        { y: startY },
-        {
-          y: endY,
-          ease: "none",
-          scrollTrigger: {
-            trigger: scatterSection,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-          },
-        }
+        { y: -travel * 0.45 },
+        { y: travel * 0.55, ease: "none" },
+        0
       );
     });
 
     const headline = scatterSection.querySelector(".promec-scatter__headline");
     if (headline) {
-      gsap.fromTo(
-        headline,
-        { opacity: 0.85 },
-        {
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: scatterSection,
-            start: "top 85%",
-            end: "top 45%",
-            scrub: 0.5,
-          },
-        }
-      );
+      scatterTl.fromTo(headline, { opacity: 0.85 }, { opacity: 1, ease: "none" }, 0);
     }
   }
 
