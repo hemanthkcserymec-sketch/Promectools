@@ -5,7 +5,11 @@
 // BOILERPLATE
 // -----------------------------------------
 
-gsap.registerPlugin(CustomEase);
+if (typeof gsap !== "undefined") {
+  if (typeof ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
+  if (typeof CustomEase !== "undefined") gsap.registerPlugin(CustomEase);
+  if (typeof SplitText !== "undefined") gsap.registerPlugin(SplitText);
+}
 
 history.scrollRestoration = "manual";
 

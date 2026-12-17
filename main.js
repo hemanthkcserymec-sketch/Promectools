@@ -3253,13 +3253,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let progress = 0;
     const startTime = performance.now();
-    const duration = 350; // Fast preloader reveal
+    const duration = 120; // Fast preloader reveal
     let dismissed = false;
 
     function dismissPreloader() {
       if (dismissed) return;
       dismissed = true;
       fill.style.width = "100%";
+
+      if (typeof window.__dismissPromecPreloader === "function") {
+        window.__dismissPromecPreloader();
+        window.dispatchEvent(new Event("scroll"));
+        return;
+      }
 
       setTimeout(() => {
         preloader.classList.add("promec-preloader--loaded");
@@ -3271,8 +3277,8 @@ document.addEventListener("DOMContentLoaded", () => {
         // Cleanup preloader after transition
         setTimeout(() => {
           preloader.style.display = "none";
-        }, 300);
-      }, 60);
+        }, 280);
+      }, 20);
     }
 
     const interval = setInterval(() => {
