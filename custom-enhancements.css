@@ -2997,7 +2997,6 @@ div.btn-icon-link.theme-yellow:hover .btn-icon-content {
 .reveal-word {
   display: inline-block;
   white-space: pre-wrap;
-  will-change: opacity, transform;
 }
 
 .aqua-showcase__btn {
@@ -6626,7 +6625,6 @@ section#applications,
 .promec-scatter__tile {
   position: absolute !important;
   pointer-events: none !important;
-  will-change: transform !important;
   transform: translate3d(0, 0, 0);
 }
 
@@ -6881,10 +6879,8 @@ section#applications,
   position: absolute !important;
   bottom: 36px !important;
   left: 110px !important;
-  background: rgba(12, 13, 16, 0.72) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(12, 13, 16, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   padding: 8px 18px !important;
   border-radius: 999px !important;
   color: #f4f4f5 !important;
@@ -6955,9 +6951,7 @@ section#applications,
 
 /* Feature Tabs Glassmorphic Card (Image 1 replica) */
 .promec-rotation-card {
-  background: rgba(26, 28, 34, 0.68) !important;
-  backdrop-filter: blur(24px) !important;
-  -webkit-backdrop-filter: blur(24px) !important;
+  background: rgba(20, 22, 28, 0.90) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 12px !important;
   padding: 20px 22px 24px !important;
@@ -7100,8 +7094,7 @@ section#applications,
 .promec-rotation-btn--outline {
   padding: 11px 22px !important;
   border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  backdrop-filter: blur(10px) !important;
+  background: rgba(16, 18, 24, 0.72) !important;
   color: #ffffff !important;
 }
 
@@ -7133,8 +7126,7 @@ section#applications,
   height: 38px !important;
   border-radius: 8px !important;
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  background: rgba(20, 22, 28, 0.6) !important;
-  backdrop-filter: blur(12px) !important;
+  background: rgba(20, 22, 28, 0.82) !important;
   color: #ffffff !important;
   display: flex !important;
   align-items: center !important;
@@ -7880,7 +7872,6 @@ section#applications,
   transform: scale(1.01);
   transition: transform 0.4s ease;
   touch-action: pan-y;
-  will-change: transform;
 }
 
 .promec-reel-card:hover .promec-reel-card__video {
@@ -7895,9 +7886,7 @@ section#applications,
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(18, 18, 18, 0.65);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(18, 18, 18, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.22);
   display: flex;
   align-items: center;

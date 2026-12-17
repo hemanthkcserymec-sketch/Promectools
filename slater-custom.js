@@ -123,10 +123,7 @@ function initOnceFunctions() {
   onceFunctionsInitialized = true;
 
   initStableMobileVh();
-  initLenis();
-  initScrollLock();
   initCurrentYear();
-  setProductNavModeInitialState();
 }
 
 function initBeforeEnterFunctions(next, prevNavMode = null) {
@@ -141,13 +138,8 @@ function initAfterEnterFunctions(next) {
   const page = getPageContainer(nextPage);
   const has = (selector) => !!page?.querySelector(selector);
 
-  // Global / persistent
+  // Global / persistent (nav, Lenis, hero, footer handled cleanly by main.js without duplicate listeners)
   initWebflowForms();
-  initThemeSwitch();
-  initMenu();
-  initNavHeroState();
-  initProductNav(page);
-  initNavBackgroundReveal();
   initFoucFix(page);
 
   // Page specific
@@ -162,12 +154,7 @@ function initAfterEnterFunctions(next) {
   // Media eerst, zodat hero meteen kan reageren op status updates
   if (has('[data-media-init]')) initMediaSetup(page);
 
-  if (has('[data-hero]')) initHero(page);
-  if (has('[data-usp]')) initUsp(page);
-
-  if (has('[data-hero]') && has('[data-usp]') && has('[data-usp-transition]')) {
-    initHeroUspMaskHandoff(page);
-  }
+  // Hero & footer parallax handled cleanly by main.js
 
   if (has('[data-accordion-css-init]')) initAccordionCSS(page);
   if (has('[data-sequence-wrap]')) initImageSequenceScroll(page);
@@ -194,7 +181,7 @@ function initAfterEnterFunctions(next) {
     initBikeExplorerScrollIndicator(page);
   }
 
-  if (has('[data-footer-parallax]')) initFooterParallax(page);
+  // Footer parallax handled by main.js
   if (has('[data-scroll-indicator]')) initScrollIndicator(page);
   if (has('[data-word-scrub]')) initWordScrubTrack(page);
   if (has('.performance-intro_sticky')) initPerformanceStickyIntro(page);

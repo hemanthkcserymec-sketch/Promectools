@@ -82,30 +82,26 @@ document.addEventListener("DOMContentLoaded", () => {
       touchMultiplier: 1.5,
     });
 
+    const skewSetters = Array.from(skewTargets).map((target) =>
+      gsap.quickTo(target, "skewY", { duration: 0.25, ease: "power1.out" })
+    );
+    let lastSkewVal = 0;
+
     lenis.on("scroll", (e) => {
       ScrollTrigger.update();
       scrollVelocity = e.velocity || 0;
 
-      // Zajno velocity-based subtle skew
-      if (Math.abs(scrollVelocity) > 0.1 && skewTargets.length > 0) {
-        const clampedSkew = Math.max(-3.5, Math.min(3.5, scrollVelocity * 0.035));
-        skewTargets.forEach((target) => {
-          gsap.to(target, {
-            skewY: clampedSkew,
-            duration: 0.2,
-            ease: "power1.out",
-            overwrite: "auto",
-          });
-        });
-      } else {
-        skewTargets.forEach((target) => {
-          gsap.to(target, {
-            skewY: 0,
-            duration: 0.4,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        });
+      // Zajno velocity-based subtle skew via cached quickTo (zero per-frame tween allocation)
+      if (skewSetters.length > 0) {
+        const nextSkew = Math.abs(scrollVelocity) > 0.1
+          ? Math.max(-3.5, Math.min(3.5, scrollVelocity * 0.035))
+          : 0;
+        if (Math.abs(nextSkew - lastSkewVal) > 0.06 || (nextSkew === 0 && lastSkewVal !== 0)) {
+          lastSkewVal = nextSkew;
+          for (let i = 0; i < skewSetters.length; i++) {
+            skewSetters[i](nextSkew);
+          }
+        }
       }
     });
 
@@ -619,28 +615,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const navNavigation = document.querySelector(".navigation");
   const nextSectionEl = document.getElementById("applications") || document.getElementById("engineering");
 
+  let lastScrolledState = null;
+  let lastNearTopState = null;
+
   function updateNavScrollState() {
     if (!navBar) return;
-    const currentY = window.scrollY || window.pageYOffset || (typeof lenis !== "undefined" && lenis ? lenis.scroll : 0) || document.documentElement.scrollTop || 0;
+    const currentY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
     const isScrolled = currentY > 30;
-    navBar.classList.toggle("is-scrolled", isScrolled);
-    if (navNavigation) navNavigation.classList.toggle("is-scrolled", isScrolled);
+    if (lastScrolledState !== isScrolled) {
+      lastScrolledState = isScrolled;
+      navBar.classList.toggle("is-scrolled", isScrolled);
+      if (navNavigation) navNavigation.classList.toggle("is-scrolled", isScrolled);
+    }
 
-    if (currentY < 180) {
+    const nearTop = currentY < 180;
+    if (nearTop && lastNearTopState !== true) {
+      lastNearTopState = true;
       setActiveNavLink("home");
+    } else if (!nearTop) {
+      lastNearTopState = false;
     }
   }
 
-  window.addEventListener("scroll", updateNavScrollState, { passive: true });
   if (typeof lenis !== "undefined" && lenis) {
     lenis.on("scroll", updateNavScrollState);
-  }
-  if (nextSectionEl && typeof ScrollTrigger !== "undefined") {
-    ScrollTrigger.create({
-      trigger: nextSectionEl,
-      start: "top 120px",
-      onUpdate: () => updateNavScrollState()
-    });
+  } else {
+    window.addEventListener("scroll", updateNavScrollState, { passive: true });
   }
   updateNavScrollState();
 
@@ -3058,12 +3058,19 @@ document.addEventListener("DOMContentLoaded", () => {
           wrapScrollLeft();
           autoScrollPos = mask.scrollLeft;
         }, { passive: true });
+        let lastMaskCheckAt = 0;
         mask.addEventListener("scroll", () => {
           if (isManualPaused || isDown || isHovered) {
             wrapScrollLeft();
             autoScrollPos = mask.scrollLeft;
+            scheduleUpdate();
+            return;
           }
-          scheduleUpdate();
+          const now = performance.now();
+          if (now - lastMaskCheckAt >= 320) {
+            lastMaskCheckAt = now;
+            scheduleUpdate();
+          }
         }, { passive: true });
 
         // Wheel event: allow normal vertical page scroll, or handle horizontal trackpad scroll
