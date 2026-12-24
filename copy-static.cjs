@@ -23,6 +23,8 @@ const copyFile = (src, dest) => {
 copyDir('vendor', 'dist/vendor');
 copyDir('assets', 'dist/assets');
 copyDir('inquiryform', 'dist/inquiryform');
+copyFile('access.html', 'dist/access.html');
+copyFile('access.html', 'dist/access/index.html');
 copyFile('inquiryform.html', 'dist/inquiryform.html');
 copyFile('privacy-policy.html', 'dist/privacy-policy.html');
 copyFile('terms-of-service.html', 'dist/terms-of-service.html');

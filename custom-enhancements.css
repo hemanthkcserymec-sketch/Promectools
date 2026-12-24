@@ -5945,11 +5945,12 @@ div.nav {
 @media (max-width: 991px) {
   .promec-hero-section {
     background-image: url('assets/home page banner 1.webp') !important;
-    background-position: center bottom !important;
-    background-size: cover !important;
+    background-position: center calc(100% + 68px) !important;
+    background-size: 106% auto !important;
     background-repeat: no-repeat !important;
-    padding-top: 82px !important;
-    padding-bottom: 24px !important;
+    background-color: #ffffff !important;
+    padding-top: 90px !important;
+    padding-bottom: 16px !important;
     height: 100vh !important;
     min-height: 100vh !important;
     min-height: 100dvh !important;
@@ -5962,7 +5963,7 @@ div.nav {
   .promec-hero__container {
     min-height: auto !important;
     max-height: none !important;
-    padding: 12px 20px 8px !important;
+    padding: 10px 18px 8px !important;
     display: flex !important;
     align-items: flex-start !important;
     justify-content: center !important;
@@ -5977,11 +5978,22 @@ div.nav {
     min-height: auto !important;
     width: 100% !important;
   }
-  /* Keep uploaded mobile hero image crystal clear with zero fog/blur overlay */
+  /* Soft white top gradient fading cleanly above the product (matching reference) */
   .promec-hero-section::before {
-    content: none !important;
-    display: none !important;
-    background: none !important;
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    background: linear-gradient(
+      to bottom,
+      #ffffff 0%,
+      #ffffff 25%,
+      rgba(255, 255, 255, 0.94) 36%,
+      rgba(255, 255, 255, 0.65) 47%,
+      rgba(255, 255, 255, 0) 58%
+    ) !important;
   }
   .promec-hero__container {
     position: relative !important;
@@ -6000,12 +6012,12 @@ div.nav {
     flex-direction: column !important;
   }
   .promec-hero__heading {
-    font-size: clamp(33px, 8.5vw, 40px) !important;
-    line-height: 1.05 !important;
+    font-size: clamp(31px, 8.4vw, 38px) !important;
+    line-height: 1.02 !important;
     letter-spacing: -0.025em !important;
-    margin-bottom: 8px !important;
+    margin-bottom: 6px !important;
     text-align: center !important;
-    text-shadow: 0 2px 16px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 255, 255, 0.85) !important;
+    text-shadow: none !important;
   }
   .promec-hero__line-light {
     font-weight: 400 !important;
@@ -6016,65 +6028,65 @@ div.nav {
     color: #000000 !important;
   }
   .promec-hero__model-badge {
-    font-size: 10.5px !important;
+    font-size: 10px !important;
     letter-spacing: 0.28em !important;
-    color: #1f2937 !important;
+    color: #374151 !important;
     font-weight: 600 !important;
-    margin-bottom: 8px !important;
+    margin-bottom: 6px !important;
     text-align: center !important;
-    text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95), 0 0 6px rgba(255, 255, 255, 0.95) !important;
+    text-shadow: none !important;
   }
   .promec-hero__description {
     text-align: center !important;
-    font-size: 13.5px !important;
-    line-height: 1.45 !important;
-    color: #111827 !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    color: #1f2937 !important;
     font-weight: 500 !important;
-    margin-bottom: 14px !important;
+    margin-bottom: 12px !important;
     max-width: 330px !important;
-    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.35) 55%, rgba(255, 255, 255, 0) 85%) !important;
-    padding: 4px 10px !important;
-    border-radius: 12px !important;
+    background: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
   }
   .promec-hero__actions {
     display: flex !important;
     flex-direction: row !important;
     justify-content: center !important;
     align-items: center !important;
-    gap: 12px !important;
+    gap: 10px !important;
     width: auto !important;
     max-width: 100% !important;
   }
   .promec-hero__btn-primary {
     width: auto !important;
     flex: 0 0 auto !important;
-    height: 42px !important;
+    height: 40px !important;
     padding: 0 22px !important;
     background: #000000 !important;
     color: #ffffff !important;
     border-radius: 8px !important;
     border: 1px solid #000000 !important;
-    font-size: 13.5px !important;
+    font-size: 13px !important;
     font-weight: 600 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     text-decoration: none !important;
-    box-shadow: none !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14) !important;
     white-space: nowrap !important;
   }
   .promec-hero__btn-secondary {
     width: auto !important;
     flex: 0 0 auto !important;
-    height: 42px !important;
+    height: 40px !important;
     padding: 0 16px !important;
-    background: rgba(255, 255, 255, 0.85) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: 1px solid rgba(0, 0, 0, 0.6) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    border: 1px solid rgba(0, 0, 0, 0.55) !important;
     color: #111111 !important;
     border-radius: 8px !important;
-    font-size: 13.5px !important;
+    font-size: 13px !important;
     font-weight: 600 !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -6105,10 +6117,14 @@ div.nav {
     margin-top: 10px !important;
     justify-content: center !important;
     font-size: 13.5px !important;
-    background: rgba(255, 255, 255, 0.88) !important;
-    padding: 6px 14px 6px 8px !important;
-    border-radius: 999px !important;
-    border: 1px solid rgba(0, 0, 0, 0.14) !important;
+    background: transparent !important;
+    padding: 2px 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .promec-hero__watch-link-text {
+    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.92) !important;
   }
   .promec-hero__visual-col {
     display: none !important;
@@ -6137,6 +6153,31 @@ div.nav {
   }
   .promec-nav-menu {
     display: none !important;
+  }
+}
+
+@media (max-width: 991px) and (max-height: 720px) {
+  .promec-hero-section {
+    padding-top: 76px !important;
+    background-position: center calc(100% + 92px) !important;
+  }
+  .promec-hero__heading {
+    font-size: clamp(28px, 7.6vw, 33px) !important;
+    margin-bottom: 4px !important;
+  }
+  .promec-hero__model-badge {
+    margin-bottom: 4px !important;
+  }
+  .promec-hero__description {
+    font-size: 12.5px !important;
+    margin-bottom: 8px !important;
+  }
+  .promec-hero__btn-primary,
+  .promec-hero__btn-secondary {
+    height: 36px !important;
+  }
+  .promec-hero__watch-link {
+    margin-top: 6px !important;
   }
 }
 

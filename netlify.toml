@@ -16,38 +16,38 @@
 
 [[redirects]]
   from = "/aquaforceforgigworkers"
-  to = "https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers"
-  status = 200
+  to = "/aquaforceforservicepartner"
+  status = 301
   force = true
 
 [[redirects]]
   from = "/aquaforceforgigworkers/*"
-  to = "https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers/:splat"
-  status = 200
+  to = "/aquaforceforservicepartner/:splat"
+  status = 301
   force = true
 
 [[redirects]]
   from = "/aquaforceforservicepartner"
-  to = "https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers"
+  to = "https://aquaforceforgigworkers.netlify.app/aquaforceforservicepartner"
   status = 200
   force = true
 
 [[redirects]]
   from = "/aquaforceforservicepartner/*"
-  to = "https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers/:splat"
+  to = "https://aquaforceforgigworkers.netlify.app/aquaforceforservicepartner/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/servicepartner"
-  to = "https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers"
-  status = 200
+  to = "/aquaforceforservicepartner"
+  status = 301
   force = true
 
 [[redirects]]
   from = "/servicepartner/*"
-  to = "https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers/:splat"
-  status = 200
+  to = "/aquaforceforservicepartner/:splat"
+  status = 301
   force = true
 
 [[redirects]]

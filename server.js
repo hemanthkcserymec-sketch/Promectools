@@ -25,8 +25,11 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
   let reqPath = req.url.split('?')[0];
-  if (reqPath === '/' || reqPath === '' || !path.extname(reqPath)) {
+  if (reqPath === '/' || reqPath === '') {
     reqPath = '/index.html';
+  } else if (!path.extname(reqPath)) {
+    const cleanHtml = reqPath.replace(/\/+$/, '') + '.html';
+    reqPath = fs.existsSync(path.join(ROOT, cleanHtml)) ? cleanHtml : '/index.html';
   }
 
   const filePath = path.join(ROOT, reqPath);

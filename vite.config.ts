@@ -29,6 +29,8 @@ function copyStaticAssets(): Plugin {
       copyDir('vendor', 'dist/vendor');
       copyDir('assets', 'dist/assets');
       copyDir('inquiryform', 'dist/inquiryform');
+      copyFile('access.html', 'dist/access.html');
+      copyFile('access.html', 'dist/access/index.html');
       copyFile('inquiryform.html', 'dist/inquiryform.html');
       copyFile('privacy-policy.html', 'dist/privacy-policy.html');
       copyFile('terms-of-service.html', 'dist/terms-of-service.html');
@@ -49,41 +51,38 @@ function copyStaticAssets(): Plugin {
   };
 }
 
+const aquaforceTarget = (process.env.VITE_AQUAFORCE_TARGET || 'https://aquaforceautocare.vercel.app').trim();
+
 const localProxy = {
   '/aquaforceforautocare': {
-    target: 'http://localhost:3005',
+    target: aquaforceTarget,
     changeOrigin: true,
     ws: true,
   },
   '/account': {
-    target: 'http://localhost:3005',
+    target: aquaforceTarget,
     changeOrigin: true,
     rewrite: (p: string) => '/aquaforceforautocare/account' + p.slice('/account'.length),
   },
   '/profile': {
-    target: 'http://localhost:3005',
+    target: aquaforceTarget,
     changeOrigin: true,
     rewrite: (p: string) => '/aquaforceforautocare/account' + p.slice('/profile'.length),
   },
   '/orders': {
-    target: 'http://localhost:3005',
+    target: aquaforceTarget,
     changeOrigin: true,
     rewrite: (p: string) => '/aquaforceforautocare/account' + p.slice('/orders'.length),
   },
   '/track': {
-    target: 'http://localhost:3005',
+    target: aquaforceTarget,
     changeOrigin: true,
     rewrite: (p: string) => '/aquaforceforautocare/account' + p.slice('/track'.length),
-  },
-  '/aquaforceforgigworkers': {
-    target: 'http://localhost:3006',
-    changeOrigin: true,
-    ws: true,
   },
   '/aquaforceforservicepartner': {
     target: 'http://localhost:3006',
     changeOrigin: true,
-    rewrite: (p: string) => p.replace(/^\/aquaforceforservicepartner/, '/aquaforceforgigworkers'),
+    ws: true,
   },
 };
 

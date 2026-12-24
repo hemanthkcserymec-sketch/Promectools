@@ -1,11 +1,11 @@
 /aquaforceforautocare    https://aquaforceforautocare.netlify.app/aquaforceforautocare  200!
 /aquaforceforautocare/*  https://aquaforceforautocare.netlify.app/aquaforceforautocare/:splat  200!
-/aquaforceforgigworkers    https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers  200!
-/aquaforceforgigworkers/*  https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers/:splat  200!
-/aquaforceforservicepartner https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers  200!
-/aquaforceforservicepartner/* https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers/:splat  200!
-/servicepartner            https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers  200!
-/servicepartner/*          https://aquaforceforgigworkers.netlify.app/aquaforceforgigworkers/:splat  200!
+/aquaforceforgigworkers    /aquaforceforservicepartner  301!
+/aquaforceforgigworkers/*  /aquaforceforservicepartner/:splat  301!
+/aquaforceforservicepartner https://aquaforceforgigworkers.netlify.app/aquaforceforservicepartner  200!
+/aquaforceforservicepartner/* https://aquaforceforgigworkers.netlify.app/aquaforceforservicepartner/:splat  200!
+/servicepartner            /aquaforceforservicepartner  301!
+/servicepartner/*          /aquaforceforservicepartner/:splat  301!
 /api/*                   https://aquaforceforautocare.netlify.app/aquaforceforautocare/api/:splat      200!
 /inquiryform             https://aquaforceautocare.netlify.app/aquaforceforautocare/inquiryform  200!
 /inquiryform/*           https://aquaforceforautocare.netlify.app/aquaforceforautocare/inquiryform/:splat  200!
