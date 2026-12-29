@@ -249,7 +249,8 @@ html.lenis-stopped,
 body.lenis-stopped,
 html.is-locked,
 body.is-locked {
-  overflow-y: auto !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
   touch-action: auto !important;
 }
 

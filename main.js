@@ -127,10 +127,12 @@ document.addEventListener("DOMContentLoaded", () => {
           try { window.UNCOMMON.scrollLock.unlock(); } catch (_) {}
         }
       }
-      document.documentElement.style.overflow = "auto";
-      document.documentElement.style.overflowY = "auto";
-      document.body.style.overflow = "auto";
-      document.body.style.overflowY = "auto";
+      document.documentElement.style.overflow = "";
+      document.documentElement.style.overflowY = "";
+      document.documentElement.style.overflowX = "clip";
+      document.body.style.overflow = "";
+      document.body.style.overflowY = "";
+      document.body.style.overflowX = "clip";
       document.body.style.touchAction = "auto";
       document.body.style.position = "static";
       document.documentElement.classList.remove("lenis-stopped", "is-locked");
@@ -2352,71 +2354,108 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // -------------------------------------------------------------
   // 21. FULL FOOTER PARALLAX & WATERMARK BOTTOM-TO-TOP REVEAL
+  //     (Matches Corporatecare GigFooter sticky curtain + spring curve)
   // -------------------------------------------------------------
   function initFooterParallax() {
     const footer = document.querySelector(".aqua-footer");
     const container = document.querySelector(".aqua-footer__container");
     const watermarkSpan = footer ? footer.querySelector(".aqua-footer__watermark span") : null;
-    if (!footer || !container || typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!footer || !container) return;
 
-    const isDesktop = window.innerWidth >= 992;
-
-    if (isDesktop) {
-      // Desktop: Smooth container glide as curtain reveals the footer
-      gsap.fromTo(
-        container,
-        { y: -50, opacity: 0.85 },
-        {
-          y: 0,
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: footer,
-            start: "top bottom",
-            end: "bottom bottom",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    } else {
-      // Mobile: Fluid scroll-linked parallax without sticky pin
-      gsap.fromTo(
-        container,
-        { y: 25, opacity: 0.9 },
-        {
-          y: 0,
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: footer,
-            start: "top 95%",
-            end: "bottom bottom",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
+    const rmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (rmQuery.matches) {
+      container.style.transform = "";
+      container.style.opacity = "";
+      if (watermarkSpan) watermarkSpan.style.transform = "";
+      return;
     }
 
-    // High-Clarity Watermark Brand Reveal from Bottom to Top
-    if (watermarkSpan) {
-      gsap.fromTo(
-        watermarkSpan,
-        { yPercent: 110 },
-        {
-          yPercent: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: footer,
-            start: isDesktop ? "top 75%" : "top 80%",
-            end: "bottom bottom",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
+    const stiffness = 220;
+    const damping = 32;
+    const mass = 0.4;
+
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let velocity = 0;
+    let rafId = 0;
+    let lastTime = 0;
+
+    function applyVisuals(p) {
+      const isDesktop = window.innerWidth >= 992;
+      const startY = isDesktop ? -50 : 25;
+      const startOpacity = isDesktop ? 0.85 : 0.9;
+
+      const y = startY * (1 - p);
+      const opacity = startOpacity + (1 - startOpacity) * p;
+      container.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+      container.style.opacity = opacity.toFixed(3);
+
+      if (watermarkSpan) {
+        const wmP = Math.min(1, Math.max(0, (p - 0.2) / 0.8));
+        const wmY = 110 * (1 - wmP);
+        watermarkSpan.style.transform = `translate3d(0, ${wmY.toFixed(2)}%, 0)`;
+      }
+    }
+
+    function computeTargetProgress() {
+      const vh = window.innerHeight || 1;
+      const footerRect = footer.getBoundingClientRect();
+      const footerHeight = Math.max(footerRect.height, 1);
+      const useStickyCurtain = window.innerWidth >= 992;
+      const prevEl = footer.previousElementSibling;
+
+      if (useStickyCurtain && prevEl) {
+        const prevBottom = prevEl.getBoundingClientRect().bottom;
+        const uncovered = vh - prevBottom;
+        targetProgress = Math.min(1, Math.max(0, uncovered / footerHeight));
+      } else {
+        const startEdge = vh * 0.92;
+        const totalDistance = Math.max(startEdge - (vh - footerHeight), 1);
+        targetProgress = Math.min(1, Math.max(0, (startEdge - footerRect.top) / totalDistance));
+      }
+    }
+
+    function stepSpring(now) {
+      let remaining = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+      lastTime = now;
+
+      while (remaining > 0) {
+        const dt = Math.min(remaining, 0.008);
+        const force = stiffness * (targetProgress - currentProgress) - damping * velocity;
+        velocity += (force / mass) * dt;
+        currentProgress += velocity * dt;
+        remaining -= dt;
+      }
+
+      if (Math.abs(targetProgress - currentProgress) < 0.0005 && Math.abs(velocity) < 0.0005) {
+        currentProgress = targetProgress;
+        velocity = 0;
+        applyVisuals(currentProgress);
+        rafId = 0;
+        lastTime = 0;
+        return;
+      }
+
+      applyVisuals(currentProgress);
+      rafId = window.requestAnimationFrame(stepSpring);
+    }
+
+    function onScrollOrResize() {
+      computeTargetProgress();
+      if (!rafId) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(stepSpring);
+      }
+    }
+
+    computeTargetProgress();
+    currentProgress = targetProgress;
+    applyVisuals(currentProgress);
+
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    if (lenis && typeof lenis.on === "function") {
+      lenis.on("scroll", onScrollOrResize);
     }
   }
 
