@@ -32,10 +32,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (MEDIA_CDN_BASE) {
-    document.querySelectorAll("video[src], video source[src], [data-full-video], [data-bunny-lightbox-src]").forEach((el) => {
-      if (el.hasAttribute("src")) el.setAttribute("src", resolveCdnMediaSrc(el.getAttribute("src")));
+    const videosToReload = new Set();
+    document.querySelectorAll("video[src], video source[src], video[poster], [data-full-video], [data-bunny-lightbox-src]").forEach((el) => {
+      if (el.hasAttribute("src")) {
+        el.setAttribute("src", resolveCdnMediaSrc(el.getAttribute("src")));
+        const vid = el.tagName === "VIDEO" ? el : el.closest("video");
+        if (vid) videosToReload.add(vid);
+      }
+      if (el.hasAttribute("poster")) el.setAttribute("poster", resolveCdnMediaSrc(el.getAttribute("poster")));
       if (el.hasAttribute("data-full-video")) el.setAttribute("data-full-video", resolveCdnMediaSrc(el.getAttribute("data-full-video")));
       if (el.hasAttribute("data-bunny-lightbox-src")) el.setAttribute("data-bunny-lightbox-src", resolveCdnMediaSrc(el.getAttribute("data-bunny-lightbox-src")));
+    });
+    videosToReload.forEach((vid) => {
+      if (vid.getAttribute("preload") !== "none") vid.load();
     });
   }
 
@@ -2484,8 +2493,12 @@ document.addEventListener("DOMContentLoaded", () => {
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("loop", "");
+    video.setAttribute("autoplay", "");
 
     const playVideo = () => {
+      if (video.networkState === HTMLMediaElement.NETWORK_EMPTY) {
+        video.load();
+      }
       if (video.paused) {
         const playPromise = video.play();
         if (playPromise && typeof playPromise.catch === "function") {
