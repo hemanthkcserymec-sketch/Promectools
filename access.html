@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Verify with OTP | Promec AquaForce®</title>
-  <meta name="description" content="Verify your mobile number with OTP to unlock the official Promec AquaForce® product experience." />
+  <title>Get Your Aqua Force Quote | Promec AquaForce®</title>
+  <meta name="description" content="Tell us what you need and our team will help you find the right Promec AquaForce® pressure washer." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
@@ -34,15 +34,24 @@
         return false;
       }
 
+      function getBaseOrigin() {
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+          return window.location.origin;
+        }
+        return 'https://www.promectools.in';
+      }
+
       function getTargetUrl() {
         var params = new URLSearchParams(window.location.search);
         var next = params.get('next') || params.get('redirect') || '';
+        var origin = getBaseOrigin();
         if (next && /^\/(?!\/)/.test(next)) {
-          return 'https://www.promectools.in' + next;
+          return origin + next;
         }
-        return 'https://www.promectools.in/' + (window.location.hash || '');
+        return origin + '/' + (window.location.hash || '');
       }
 
+      window.__promecGetBaseOrigin = getBaseOrigin;
       window.__promecGetTargetUrl = getTargetUrl;
 
       var force = new URLSearchParams(window.location.search).get('force') === '1'
@@ -57,7 +66,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     *, *::before, *::after {
@@ -76,8 +85,8 @@
       background:
         radial-gradient(circle at 50% 0%, rgba(0, 93, 166, 0.24) 0%, rgba(0, 93, 166, 0) 52%),
         radial-gradient(circle at 50% 30%, #14161a 0%, #060709 70%);
-      color: #ffffff;
-      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #111827;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -128,35 +137,21 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 460px;
+      max-width: 410px;
       display: flex;
       flex-direction: column;
       align-items: center;
-    }
-
-    .brand-header {
-      margin-bottom: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      text-align: center;
-    }
-
-    .brand-logo {
-      width: 170px;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.45));
     }
 
     .access-card {
+      position: relative;
       width: 100%;
       background: #ffffff;
-      color: #0f172a;
-      border-radius: 20px;
-      border: 1px solid #f1f5f9;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.55);
+      color: #111827;
+      border-radius: 16px;
+      box-shadow:
+        0 20px 50px -12px rgba(0, 0, 0, 0.42),
+        0 4px 16px rgba(0, 0, 0, 0.12);
       overflow: hidden;
       animation: cardIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -166,38 +161,72 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      border: none;
+      background: #f3f4f6;
+      color: #6b7280;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .close-btn:hover {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .close-btn:active {
+      transform: scale(0.94);
+    }
+
+    .close-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
     .card-head {
-      padding: 24px 24px 12px;
+      padding: 26px 22px 14px;
     }
 
     .card-title {
       margin: 0;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 22px;
+      padding-right: 34px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 21px;
       font-weight: 700;
       line-height: 1.25;
       letter-spacing: -0.02em;
-      color: #0f172a;
+      color: #111827;
     }
 
     .card-subtitle {
       margin: 6px 0 0;
       font-size: 13.5px;
-      line-height: 1.5;
-      color: #64748b;
+      font-weight: 400;
+      line-height: 1.48;
+      color: #6b7280;
     }
 
     .card-body {
-      padding: 8px 24px 24px;
+      padding: 4px 22px 0;
     }
 
     .alert-error {
       display: none;
-      margin-bottom: 16px;
-      padding: 12px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
       background: #fef2f2;
       border: 1px solid #fecaca;
-      border-radius: 12px;
+      border-radius: 10px;
       color: #b91c1c;
       font-size: 12.5px;
       font-weight: 600;
@@ -218,84 +247,52 @@
       color: #ef4444;
     }
 
-    .sandbox-box {
-      display: none;
-      margin-bottom: 16px;
-      padding: 10px 12px;
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      border-radius: 12px;
-      color: #78350f;
-      font-size: 12px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .sandbox-box.is-visible {
-      display: flex;
-    }
-
-    .sandbox-otp {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #451a03;
-    }
-
-    .sandbox-fill-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      color: #005da6;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
     .field-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .field-label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+      align-items: end;
+    }
+
+    .field-row-2 .field-label {
+      white-space: nowrap;
     }
 
     .field-label {
       display: block;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 6px;
+      line-height: 1.3;
     }
 
-    .field-label-row .field-label {
-      margin-bottom: 0;
+    .optional-tag {
+      color: #9ca3af;
+      font-weight: 400;
     }
 
     .text-input {
       width: 100%;
-      height: 48px;
-      padding: 0 14px;
+      height: 44px;
+      padding: 0 13px;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      font-family: 'Open Sans', sans-serif;
-      font-size: 15px;
-      color: #0f172a;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      color: #111827;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .text-input::placeholder {
-      color: #94a3b8;
+      color: #9ca3af;
     }
 
     .text-input:focus {
@@ -307,11 +304,11 @@
       display: flex;
       align-items: center;
       width: 100%;
-      height: 48px;
-      padding: 0 14px;
+      height: 44px;
+      padding: 0 13px;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -323,9 +320,7 @@
     .phone-prefix {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding-right: 10px;
-      border-right: 1px solid #e2e8f0;
+      gap: 10px;
       user-select: none;
       flex-shrink: 0;
     }
@@ -334,54 +329,86 @@
       width: 24px;
       height: 16px;
       border-radius: 2px;
+      border: 0.5px solid #e6e6e6;
       flex-shrink: 0;
+      display: block;
     }
 
     .country-code {
       font-size: 14px;
-      font-weight: 600;
-      color: #0f172a;
-      letter-spacing: 0.02em;
+      font-weight: 500;
+      color: #374151;
+      letter-spacing: 0.01em;
     }
 
     .phone-input {
       width: 100%;
       height: 100%;
-      padding: 0 8px 0 12px;
+      padding: 0 8px 0 8px;
       border: none;
       background: transparent;
-      font-family: 'Open Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      color: #0f172a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: #111827;
       outline: none;
     }
 
     .phone-input::placeholder {
-      color: #94a3b8;
-      font-weight: 400;
+      color: #9ca3af;
     }
 
     .phone-icon {
-      width: 20px;
-      height: 20px;
-      color: #94a3b8;
+      width: 18px;
+      height: 18px;
+      color: #9ca3af;
       flex-shrink: 0;
       pointer-events: none;
     }
 
-    .helper-text {
-      margin: 8px 0 0;
-      font-size: 12.5px;
-      color: #94a3b8;
-      line-height: 1.4;
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
-    .divider-actions {
-      margin: 18px -24px 0;
-      padding: 16px 24px 0;
+    .req-btn {
+      height: 44px;
+      padding: 0 6px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #374151;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .req-btn:hover {
+      border-color: #9ca3af;
+      background: #f9fafb;
+    }
+
+    .req-btn.is-selected {
+      background: #eff6ff;
+      border-color: #005da6;
+      color: #005da6;
+      font-weight: 600;
+    }
+
+    .card-footer {
+      margin: 18px -22px 0;
+      padding: 16px 22px 22px;
       border-top: 1px solid #f1f5f9;
+      background: #ffffff;
     }
 
     .primary-btn {
@@ -391,12 +418,12 @@
       border-radius: 10px;
       background: #005da6;
       color: #ffffff;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13.5px;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      box-shadow: 0 4px 14px rgba(0, 93, 166, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 93, 166, 0.35);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -415,104 +442,9 @@
     }
 
     .primary-btn:disabled {
-      background: #e2e8f0;
-      color: #94a3b8;
+      background: #93c5fd;
       box-shadow: none;
       cursor: not-allowed;
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: 'Open Sans', sans-serif;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #005da6;
-      cursor: pointer;
-    }
-
-    .link-btn:hover {
-      text-decoration: underline;
-    }
-
-    .otp-grid {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      padding-top: 2px;
-    }
-
-    .otp-box {
-      flex: 1 1 0;
-      min-width: 0;
-      max-width: 54px;
-      height: 52px;
-      text-align: center;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: #0f172a;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .otp-box::placeholder {
-      color: #cbd5e1;
-      font-size: 22px;
-    }
-
-    .otp-box:focus {
-      border-color: #005da6;
-      box-shadow: 0 0 0 3px rgba(0, 93, 166, 0.16);
-    }
-
-    .resend-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 14px;
-      font-size: 13px;
-      color: #64748b;
-    }
-
-    .resend-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #005da6;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .resend-btn:hover:not(:disabled) {
-      text-decoration: underline;
-    }
-
-    .resend-btn:disabled {
-      opacity: 0.45;
-      cursor: default;
-      text-decoration: none;
-    }
-
-    .timer-text {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      color: #64748b;
-      user-select: none;
     }
 
     .spinner {
@@ -528,25 +460,14 @@
       to { transform: rotate(360deg); }
     }
 
-    .trust-footer {
-      margin-top: 18px;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.52);
-      text-align: center;
-      letter-spacing: 0.02em;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
     @media (max-width: 420px) {
-      .card-head { padding: 20px 18px 10px; }
-      .card-body { padding: 6px 18px 20px; }
-      .divider-actions { margin: 16px -18px 0; padding: 14px 18px 0; }
+      .card-head { padding: 22px 18px 12px; }
+      .card-body { padding: 4px 18px 0; }
+      .card-footer { margin: 16px -18px 0; padding: 14px 18px 18px; }
       .card-title { font-size: 20px; }
-      .otp-grid { gap: 6px; }
-      .otp-box { height: 46px; font-size: 18px; border-radius: 10px; }
+      .field-row-2 { grid-template-columns: 1.15fr 1fr; gap: 10px; }
+      .field-row-2 .field-label { font-size: 12px; }
+      .req-btn { font-size: 12px; padding: 0 4px; }
     }
   </style>
 </head>
@@ -565,21 +486,24 @@
   </div>
 
   <main class="access-shell">
-    <div class="brand-header">
-      <img src="/promec-logo.svg" alt="Promec" class="brand-logo" />
-    </div>
+    <section class="access-card" aria-label="Get Your Aqua Force Quote">
+      <button type="button" class="close-btn" id="closeBtn" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
 
-    <section class="access-card" aria-label="OTP Verification">
       <div class="card-head">
-        <h1 class="card-title" id="cardTitle">Verify to Continue</h1>
-        <p class="card-subtitle" id="cardSubtitle">
-          Enter your name and mobile number to unlock the official Promec AquaForce® page.
+        <h1 class="card-title">Get Your Aqua Force Quote</h1>
+        <p class="card-subtitle">
+          Tell us what you need and our team will help you find the right pressure washer.
         </p>
       </div>
 
       <div class="card-body">
         <div class="alert-error" id="errorBox" role="alert">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="12" y1="8" x2="12" y2="12"></line>
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -587,15 +511,9 @@
           <span id="errorText"></span>
         </div>
 
-        <div class="sandbox-box" id="sandboxBox">
-          <span>Sandbox OTP: <strong class="sandbox-otp" id="sandboxOtpText"></strong></span>
-          <button type="button" class="sandbox-fill-btn" id="sandboxFillBtn">Auto-fill &amp; Submit</button>
-        </div>
-
-        <!-- Step 1: Name & Phone -->
-        <form id="detailsForm" novalidate>
+        <form id="quoteForm" novalidate>
           <div class="field-group">
-            <label for="fullName" class="field-label">Full Name</label>
+            <label for="fullName" class="field-label">Full Name *</label>
             <input
               id="fullName"
               name="fullName"
@@ -609,15 +527,13 @@
           </div>
 
           <div class="field-group">
-            <label for="phone" class="field-label">Mobile Number</label>
+            <label for="phone" class="field-label">Mobile Number *</label>
             <div class="phone-wrap">
               <div class="phone-prefix">
-                <svg class="flag-svg" viewBox="0 0 900 600" aria-hidden="true">
-                  <rect width="900" height="200" fill="#FF9933"></rect>
-                  <rect y="200" width="900" height="200" fill="#FFFFFF"></rect>
-                  <rect y="400" width="900" height="200" fill="#138808"></rect>
-                  <circle cx="450" cy="300" r="75" fill="none" stroke="#000080" stroke-width="12"></circle>
-                  <circle cx="450" cy="300" r="16" fill="#000080"></circle>
+                <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true">
+                  <rect width="24" height="5.33" fill="#FF9933"></rect>
+                  <rect y="5.33" width="24" height="5.34" fill="#FFFFFF"></rect>
+                  <rect y="10.67" width="24" height="5.33" fill="#138808"></rect>
                 </svg>
                 <span class="country-code">+91</span>
               </div>
@@ -633,55 +549,79 @@
                 required
               />
               <svg class="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="5" y="2" width="14" height="20" rx="3" ry="3"></rect>
-                <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"></line>
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.2"></line>
               </svg>
             </div>
-            <p class="helper-text">We will send a 6-digit OTP to verify your number and open Promec.</p>
           </div>
 
-          <div class="divider-actions">
-            <button type="submit" class="primary-btn" id="sendOtpBtn" disabled>
-              <span id="sendOtpLabel">SEND OTP TO CONTINUE</span>
+          <div class="field-row-2">
+            <div>
+              <label for="city" class="field-label">City <span class="optional-tag">(optional)</span></label>
+              <input
+                id="city"
+                name="city"
+                type="text"
+                class="text-input"
+                placeholder="e.g. Bengaluru"
+                autocomplete="address-level2"
+              />
+            </div>
+            <div>
+              <label for="quantity" class="field-label">Quantity <span class="optional-tag">(optional)</span></label>
+              <input
+                id="quantity"
+                name="quantity"
+                type="text"
+                inputmode="numeric"
+                class="text-input"
+                placeholder="e.g. 2"
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Requirement Type <span class="optional-tag">(optional)</span></label>
+            <div class="req-grid" id="requirementGroup" role="group" aria-label="Requirement Type">
+              <button type="button" class="req-btn" data-val="Immediate" aria-pressed="false">Immediate</button>
+              <button type="button" class="req-btn" data-val="Within 30 days" aria-pressed="false">Within 30 days</button>
+              <button type="button" class="req-btn" data-val="Just exploring" aria-pressed="false">Just exploring</button>
+            </div>
+            <input type="hidden" id="requirementType" name="requirementType" value="" />
+          </div>
+
+          <div class="field-group">
+            <label for="companyName" class="field-label">Company Name <span class="optional-tag">(optional)</span></label>
+            <input
+              id="companyName"
+              name="companyName"
+              type="text"
+              class="text-input"
+              placeholder="Company name"
+              autocomplete="organization"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="email" class="field-label">Email Address <span class="optional-tag">(optional)</span></label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              class="text-input"
+              placeholder="e.g. name@example.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="card-footer">
+            <button type="submit" class="primary-btn" id="submitBtn">
+              <span id="submitLabel">SUBMIT</span>
             </button>
           </div>
         </form>
-
-        <!-- Step 2: 6-digit OTP -->
-        <div id="otpStep" class="hidden">
-          <div class="field-group">
-            <div class="field-label-row">
-              <label for="otp-0" class="field-label">Enter 6-digit OTP</label>
-              <button type="button" class="link-btn" id="changeNumberBtn">Change Number</button>
-            </div>
-            <div class="otp-grid" id="otpGrid">
-              <input id="otp-0" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" class="otp-box" placeholder="•" aria-label="Digit 1" />
-              <input id="otp-1" type="text" inputmode="numeric" maxlength="1" class="otp-box" placeholder="•" aria-label="Digit 2" />
-              <input id="otp-2" type="text" inputmode="numeric" maxlength="1" class="otp-box" placeholder="•" aria-label="Digit 3" />
-              <input id="otp-3" type="text" inputmode="numeric" maxlength="1" class="otp-box" placeholder="•" aria-label="Digit 4" />
-              <input id="otp-4" type="text" inputmode="numeric" maxlength="1" class="otp-box" placeholder="•" aria-label="Digit 5" />
-              <input id="otp-5" type="text" inputmode="numeric" maxlength="1" class="otp-box" placeholder="•" aria-label="Digit 6" />
-            </div>
-
-            <div class="resend-row">
-              <div>
-                <span>Didn't receive the code? </span>
-                <button type="button" class="resend-btn" id="resendBtn" disabled>Resend OTP</button>
-              </div>
-              <span class="timer-text" id="timerText">00:30</span>
-            </div>
-          </div>
-
-          <div class="divider-actions">
-            <button type="button" class="primary-btn" id="verifyOtpBtn" disabled>
-              <span id="verifyOtpLabel">VERIFY &amp; OPEN PROMEC</span>
-            </button>
-          </div>
-        </div>
       </div>
     </section>
-
-    <p class="trust-footer">Secured by Promec Tools · Official AquaForce® Store</p>
   </main>
 
   <script>
@@ -698,38 +638,24 @@
 
       var params = new URLSearchParams(window.location.search);
       var refTag = (params.get('ref') || params.get('influencer') || params.get('utm_source') || '').trim();
-      // Deployed Google Apps Script Web App URL for the Influencer OTP Leads Google Sheet:
       var INFLUENCER_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzH751VW21VZLTbnBim15uuS5F1ZA6ZokCCxGPijRRqtJ_PQzzMAOec_VVgQ4-DHChK/exec';
 
+      var quoteForm = document.getElementById('quoteForm');
       var fullNameInput = document.getElementById('fullName');
       var phoneInput = document.getElementById('phone');
-      var detailsForm = document.getElementById('detailsForm');
-      var otpStep = document.getElementById('otpStep');
-      var sendOtpBtn = document.getElementById('sendOtpBtn');
-      var sendOtpLabel = document.getElementById('sendOtpLabel');
-      var verifyOtpBtn = document.getElementById('verifyOtpBtn');
-      var verifyOtpLabel = document.getElementById('verifyOtpLabel');
-      var changeNumberBtn = document.getElementById('changeNumberBtn');
-      var resendBtn = document.getElementById('resendBtn');
-      var timerText = document.getElementById('timerText');
-      var cardTitle = document.getElementById('cardTitle');
-      var cardSubtitle = document.getElementById('cardSubtitle');
+      var cityInput = document.getElementById('city');
+      var quantityInput = document.getElementById('quantity');
+      var requirementInput = document.getElementById('requirementType');
+      var companyNameInput = document.getElementById('companyName');
+      var emailInput = document.getElementById('email');
+      var reqButtons = Array.prototype.slice.call(document.querySelectorAll('#requirementGroup .req-btn'));
+      var submitBtn = document.getElementById('submitBtn');
+      var submitLabel = document.getElementById('submitLabel');
+      var closeBtn = document.getElementById('closeBtn');
       var errorBox = document.getElementById('errorBox');
       var errorText = document.getElementById('errorText');
-      var sandboxBox = document.getElementById('sandboxBox');
-      var sandboxOtpText = document.getElementById('sandboxOtpText');
-      var sandboxFillBtn = document.getElementById('sandboxFillBtn');
-      var otpBoxes = Array.prototype.slice.call(document.querySelectorAll('#otpGrid .otp-box'));
 
-      var state = {
-        fullName: '',
-        phone: '',
-        token: '',
-        devOtp: '',
-        loading: false,
-        secondsLeft: 30,
-        timerId: null
-      };
+      var isSubmitting = false;
 
       function showError(msg) {
         if (!msg) {
@@ -741,97 +667,23 @@
         errorBox.classList.add('is-visible');
       }
 
-      function showSandboxOtp(code) {
-        state.devOtp = code || '';
-        if (code) {
-          sandboxOtpText.textContent = code;
-          sandboxBox.classList.add('is-visible');
-        } else {
-          sandboxOtpText.textContent = '';
-          sandboxBox.classList.remove('is-visible');
-        }
+      function setLoading(loading) {
+        isSubmitting = loading;
+        submitBtn.disabled = loading;
+        submitLabel.innerHTML = loading
+          ? '<span class="spinner" aria-hidden="true"></span><span>SUBMITTING...</span>'
+          : 'SUBMIT';
       }
 
-      function updateSendBtnState() {
-        var nameOk = fullNameInput.value.trim().length >= 2;
-        var phoneOk = phoneInput.value.replace(/\D/g, '').length === 10;
-        sendOtpBtn.disabled = state.loading || !nameOk || !phoneOk;
-      }
-
-      function getOtpCode() {
-        return otpBoxes.map(function (b) { return b.value; }).join('');
-      }
-
-      function updateVerifyBtnState() {
-        var complete = otpBoxes.every(function (b) { return b.value.length === 1; });
-        verifyOtpBtn.disabled = state.loading || !complete;
-      }
-
-      function setLoading(isLoading, step) {
-        state.loading = isLoading;
-        if (step === 'DETAILS') {
-          sendOtpBtn.disabled = isLoading || fullNameInput.value.trim().length < 2 || state.phone.length !== 10;
-          sendOtpLabel.innerHTML = isLoading
-            ? '<span class="spinner" aria-hidden="true"></span><span>SENDING OTP...</span>'
-            : 'SEND OTP TO CONTINUE';
-          sendOtpBtn.style.gap = '8px';
-        } else {
-          updateVerifyBtnState();
-          verifyOtpLabel.innerHTML = isLoading
-            ? '<span class="spinner" aria-hidden="true"></span><span>VERIFYING...</span>'
-            : 'VERIFY &amp; OPEN PROMEC';
-        }
-      }
-
-      function startTimer() {
-        if (state.timerId) clearInterval(state.timerId);
-        state.secondsLeft = 30;
-        resendBtn.disabled = true;
-        timerText.textContent = '00:30';
-        state.timerId = setInterval(function () {
-          state.secondsLeft -= 1;
-          if (state.secondsLeft <= 0) {
-            clearInterval(state.timerId);
-            state.timerId = null;
-            state.secondsLeft = 0;
-            timerText.textContent = '00:00';
-            resendBtn.disabled = false;
-          } else {
-            timerText.textContent = '00:' + (state.secondsLeft < 10 ? '0' + state.secondsLeft : state.secondsLeft);
-          }
-        }, 1000);
-      }
-
-      function switchToOtpStep() {
-        detailsForm.classList.add('hidden');
-        otpStep.classList.remove('hidden');
-        cardTitle.textContent = 'Enter Verification Code';
-        cardSubtitle.textContent = 'OTP sent to +91 ' + state.phone.slice(0, 5) + ' ' + state.phone.slice(5);
-        startTimer();
-        setTimeout(function () {
-          if (otpBoxes[0]) otpBoxes[0].focus();
-        }, 60);
-      }
-
-      function switchToDetailsStep() {
-        if (state.timerId) {
-          clearInterval(state.timerId);
-          state.timerId = null;
-        }
-        otpBoxes.forEach(function (b) { b.value = ''; });
-        showSandboxOtp('');
-        showError('');
-        otpStep.classList.add('hidden');
-        detailsForm.classList.remove('hidden');
-        cardTitle.textContent = 'Verify to Continue';
-        cardSubtitle.textContent = 'Enter your name and mobile number to unlock the official Promec AquaForce® page.';
-        updateSendBtnState();
-      }
-
-      function persistVerifiedSession(verifiedName) {
+      function persistVerifiedSession(lead) {
         var userPayload = {
-          fullName: verifiedName,
-          phone: state.phone,
+          fullName: lead.fullName,
+          phone: lead.phone,
+          city: lead.city || undefined,
+          quantity: lead.quantity || undefined,
+          requirementType: lead.requirementType || undefined,
+          companyName: lead.companyName || undefined,
+          email: lead.email || undefined,
           verifiedAt: new Date().toISOString()
         };
         if (refTag) {
@@ -844,8 +696,8 @@
           if (refTag) {
             localStorage.setItem('promec_referral', JSON.stringify({
               ref: refTag,
-              phone: state.phone,
-              fullName: verifiedName,
+              phone: lead.phone,
+              fullName: lead.fullName,
               verifiedAt: userPayload.verifiedAt
             }));
           }
@@ -859,15 +711,20 @@
         } catch (e) {}
       }
 
-      function logToInfluencerSheet(verifiedName) {
+      function logToInfluencerSheet(lead) {
         if (!INFLUENCER_SHEET_WEBHOOK_URL) return Promise.resolve();
         try {
           var payload = JSON.stringify({
             timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-            fullName: verifiedName,
-            phone: state.phone,
-            source: refTag ? 'Influencer (' + refTag + ')' : 'Influencer Access (/access)',
-            status: 'Verified Lead'
+            fullName: lead.fullName,
+            phone: lead.phone,
+            city: lead.city,
+            quantity: lead.quantity,
+            requirementType: lead.requirementType,
+            companyName: lead.companyName,
+            email: lead.email,
+            source: refTag ? 'Influencer (' + refTag + ')' : 'AquaForce Quote (/access)',
+            status: 'Quote Submitted'
           });
           var req = fetch(INFLUENCER_SHEET_WEBHOOK_URL, {
             method: 'POST',
@@ -884,210 +741,98 @@
         }
       }
 
-      async function sendOtp() {
-        var name = fullNameInput.value.trim();
-        var phone = phoneInput.value.replace(/\D/g, '').slice(-10);
-        state.fullName = name;
-        state.phone = phone;
-
-        if (name.length < 2) {
-          showError('Please enter your full name.');
-          return;
-        }
-        if (phone.length !== 10) {
-          showError('Please enter a valid 10-digit mobile number.');
-          return;
-        }
-
-        showError('');
-        showSandboxOtp('');
-        setLoading(true, 'DETAILS');
-
-        try {
-          var res = await fetch('/aquaforceforautocare/api/otp/send', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              fullName: name || 'Customer',
-              phone: phone
-            })
+      reqButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var wasSelected = btn.classList.contains('is-selected');
+          reqButtons.forEach(function (b) {
+            b.classList.remove('is-selected');
+            b.setAttribute('aria-pressed', 'false');
           });
-          var text = await res.text();
-          var data = {};
-          try {
-            data = JSON.parse(text);
-          } catch (err) {
-            throw new Error('Unable to connect to verification server. Please try again.');
+          if (!wasSelected) {
+            btn.classList.add('is-selected');
+            btn.setAttribute('aria-pressed', 'true');
+            requirementInput.value = btn.getAttribute('data-val') || '';
+          } else {
+            requirementInput.value = '';
           }
-          if (!res.ok || !data.success) {
-            throw new Error(data.error || 'Failed to send verification code.');
-          }
-
-          state.token = data.token || '';
-          if (data.devOtp) {
-            showSandboxOtp(String(data.devOtp));
-          }
-          switchToOtpStep();
-        } catch (err) {
-          showError(err && err.message ? err.message : 'Something went wrong. Please try again.');
-        } finally {
-          setLoading(false, 'DETAILS');
-        }
-      }
-
-      async function verifyOtp(explicitCode) {
-        if (state.loading) return;
-        var code = explicitCode || getOtpCode();
-        if (code.length !== 6) {
-          showError('Please enter the complete 6-digit OTP.');
-          return;
-        }
-
-        showError('');
-        setLoading(true, 'OTP');
-
-        try {
-          var res = await fetch('/aquaforceforautocare/api/otp/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              phone: state.phone,
-              otp: code,
-              fullName: state.fullName || 'Customer',
-              token: state.token
-            })
-          });
-          var text = await res.text();
-          var data = {};
-          try {
-            data = JSON.parse(text);
-          } catch (err) {
-            throw new Error('Unable to verify code. Please try again.');
-          }
-          if (!res.ok || !data.success) {
-            throw new Error(data.error || 'Incorrect OTP. Please check and try again.');
-          }
-
-          var verifiedName = state.fullName
-            || (data.verifiedUser && data.verifiedUser.fullName)
-            || 'Customer';
-
-          persistVerifiedSession(verifiedName);
-          await logToInfluencerSheet(verifiedName);
-
-          var target = typeof window.__promecGetTargetUrl === 'function'
-            ? window.__promecGetTargetUrl()
-            : '/';
-          window.location.replace(target);
-        } catch (err) {
-          showError(err && err.message ? err.message : 'Failed to verify OTP.');
-          setLoading(false, 'OTP');
-        }
-      }
-
-      fullNameInput.addEventListener('input', function () {
-        showError('');
-        updateSendBtnState();
+        });
       });
 
       phoneInput.addEventListener('input', function (e) {
         var digits = e.target.value.replace(/\D/g, '');
         if (digits.length > 10) digits = digits.slice(-10);
         e.target.value = digits;
-        state.phone = digits;
         showError('');
-        updateSendBtnState();
       });
 
-      detailsForm.addEventListener('submit', function (e) {
+      quantityInput.addEventListener('input', function (e) {
+        e.target.value = e.target.value.replace(/\D/g, '');
+      });
+
+      fullNameInput.addEventListener('input', function () { showError(''); });
+      emailInput.addEventListener('input', function () { showError(''); });
+
+      closeBtn.addEventListener('click', function () {
+        var base = typeof window.__promecGetBaseOrigin === 'function'
+          ? window.__promecGetBaseOrigin()
+          : '';
+        window.location.replace((base || '') + '/');
+      });
+
+      quoteForm.addEventListener('submit', async function (e) {
         e.preventDefault();
-        sendOtp();
-      });
+        if (isSubmitting) return;
 
-      changeNumberBtn.addEventListener('click', switchToDetailsStep);
+        var fullName = fullNameInput.value.trim();
+        var phone = phoneInput.value.replace(/\D/g, '').slice(-10);
+        var city = cityInput.value.trim();
+        var quantity = quantityInput.value.trim();
+        var requirementType = requirementInput.value.trim();
+        var companyName = companyNameInput.value.trim();
+        var email = emailInput.value.trim();
 
-      resendBtn.addEventListener('click', function () {
-        if (state.loading || state.secondsLeft > 0) return;
-        otpBoxes.forEach(function (b) { b.value = ''; });
-        updateVerifyBtnState();
-        sendOtp();
-      });
+        if (fullName.length < 2) {
+          showError('Please enter your full name.');
+          fullNameInput.focus();
+          return;
+        }
+        if (phone.length !== 10) {
+          showError('Please enter a valid 10-digit mobile number.');
+          phoneInput.focus();
+          return;
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError('Please enter a valid email address.');
+          emailInput.focus();
+          return;
+        }
 
-      verifyOtpBtn.addEventListener('click', function () {
-        verifyOtp();
-      });
+        showError('');
+        setLoading(true);
 
-      sandboxFillBtn.addEventListener('click', function () {
-        if (!state.devOtp) return;
-        var digits = state.devOtp.replace(/\D/g, '').slice(0, 6).split('');
-        otpBoxes.forEach(function (box, idx) {
-          box.value = digits[idx] || '';
-        });
-        updateVerifyBtnState();
-        if (digits.length === 6) {
-          verifyOtp(digits.join(''));
+        var lead = {
+          fullName: fullName,
+          phone: phone,
+          city: city,
+          quantity: quantity,
+          requirementType: requirementType,
+          companyName: companyName,
+          email: email
+        };
+
+        try {
+          persistVerifiedSession(lead);
+          await logToInfluencerSheet(lead);
+
+          var target = typeof window.__promecGetTargetUrl === 'function'
+            ? window.__promecGetTargetUrl()
+            : '/';
+          window.location.replace(target);
+        } catch (err) {
+          showError('Something went wrong. Please try again.');
+          setLoading(false);
         }
       });
-
-      otpBoxes.forEach(function (box, idx) {
-        box.addEventListener('input', function (e) {
-          var raw = e.target.value.replace(/\D/g, '');
-          if (raw.length > 1) {
-            // Support iOS/Android SMS autofill dumping 6 digits into first input
-            var chars = raw.slice(0, 6).split('');
-            otpBoxes.forEach(function (b, i) {
-              b.value = chars[i] || '';
-            });
-            updateVerifyBtnState();
-            if (chars.length === 6) {
-              verifyOtp(chars.join(''));
-            } else if (otpBoxes[Math.min(chars.length, 5)]) {
-              otpBoxes[Math.min(chars.length, 5)].focus();
-            }
-            return;
-          }
-
-          var digit = raw.slice(-1);
-          box.value = digit;
-          showError('');
-          updateVerifyBtnState();
-
-          if (digit && idx < otpBoxes.length - 1) {
-            otpBoxes[idx + 1].focus();
-          }
-          var fullCode = getOtpCode();
-          if (fullCode.length === 6) {
-            verifyOtp(fullCode);
-          }
-        });
-
-        box.addEventListener('keydown', function (e) {
-          if (e.key === 'Backspace' && !box.value && idx > 0) {
-            otpBoxes[idx - 1].focus();
-          } else if (e.key === 'Enter') {
-            var fullCode = getOtpCode();
-            if (fullCode.length === 6) verifyOtp(fullCode);
-          }
-        });
-
-        box.addEventListener('paste', function (e) {
-          e.preventDefault();
-          var pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
-          if (!pasted) return;
-          var chars = pasted.split('');
-          otpBoxes.forEach(function (b, i) {
-            b.value = chars[i] || '';
-          });
-          updateVerifyBtnState();
-          if (chars.length === 6) {
-            verifyOtp(chars.join(''));
-          } else if (otpBoxes[Math.min(chars.length, 5)]) {
-            otpBoxes[Math.min(chars.length, 5)].focus();
-          }
-        });
-      });
-
-      updateSendBtnState();
     })();
   </script>
 </body>
